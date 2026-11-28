@@ -8,6 +8,14 @@ export interface BlogPostSummary {
 
 export const blogPosts: BlogPostSummary[] = [
   {
+    slug: "electrical-equipment-standards-is-iec-list",
+    category: "Standards",
+    title: "Electrical Equipment and Their Standards: IS and IEC List",
+    description:
+      "Which IS and IEC standard applies to transformers, switchgear, cables, earthing, UPS and batteries. Editions checked November 2026.",
+    image: "/data-center-single-line-diagram.jpg",
+  },
+  {
     slug: "data-center-capstone-project-10-mw-tier-iii",
     category: "Courses",
     title: "Capstone Project: Designing a 10 MW Tier III Data Center",

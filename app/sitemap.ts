@@ -744,6 +744,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${siteUrl}/electrical-design-data-center.jpg`],
     },
     {
+      url: `${siteUrl}/blog/electrical-equipment-standards-is-iec-list`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: [`${siteUrl}/data-center-single-line-diagram.jpg`],
+    },
+    {
       url: `${siteUrl}/blog/single-line-diagrams-explained`,
       lastModified: new Date("2026-08-26"),
       changeFrequency: "monthly",
