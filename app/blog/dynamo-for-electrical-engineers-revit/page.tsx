@@ -14,7 +14,7 @@ const title = "Dynamo for Electrical Engineers"
 const description = "What Dynamo is, the kinds of repetitive Revit tasks it can automate for electrical work, and a sensible way to start."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "Dynamo visual programming graph for Revit"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

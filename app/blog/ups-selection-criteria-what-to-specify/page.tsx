@@ -14,7 +14,7 @@ const title = "UPS Selection Criteria: What to Specify"
 const description = "A checklist of what to specify when selecting a UPS for a data center: capacity and power factor, topology, efficiency, redundancy, batteries, harmonics, bypass, monitoring and service."
 
 const heroImageSrc = "/data-center-ups-topologies.jpg"
-const heroImageAlt = "UPS cabinets being selected for a data center"
+const heroImageAlt = "Black-and-white close-up of an equipment panel with ON, RUN, FAULT and RESET indicators"
 
 export const metadata: Metadata = {
   title,

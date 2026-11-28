@@ -14,7 +14,7 @@ const title = "Revit Electrical Basics for Engineers"
 const description = "The basic elements of electrical modelling in Revit: equipment, circuits, panels, schedules, containment and views, and how they fit into a project workflow."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "Electrical elements modelled in Autodesk Revit"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

@@ -14,7 +14,7 @@ const title = "What Is DCIM and Do You Need It?"
 const description = "What data center infrastructure management (DCIM) software does, how it relates to building and power monitoring systems, and how to decide whether a facility needs it."
 
 const heroImageSrc = "/hero-data-center.jpg"
-const heroImageAlt = "Monitoring dashboard for a data center"
+const heroImageAlt = "Illustration of a data hall corridor with server racks, a glass control room and a Vision Matrix Institute sign"
 
 export const metadata: Metadata = {
   title,

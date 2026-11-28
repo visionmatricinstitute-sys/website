@@ -14,7 +14,7 @@ const title = "Renewable Energy for Data Centers"
 const description = "How data centers source renewable energy: on-site generation, power purchase agreements, certificates and storage, and the engineering questions each raises."
 
 const heroImageSrc = "/data-center-ups-vs-generator.jpg"
-const heroImageAlt = "Solar and grid power supplying a data center"
+const heroImageAlt = "Row of power cabinets beside a diesel generator set seen through an open doorway"
 
 export const metadata: Metadata = {
   title,

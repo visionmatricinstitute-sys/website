@@ -14,7 +14,7 @@ const title = "CRAH vs CRAC: Data Center Cooling Units Compared"
 const description = "What CRAH and CRAC units are, how they differ in how they remove heat, where each fits, and the electrical and operational trade-offs."
 
 const heroImageSrc = "/data-center-hot-cold-aisle.jpg"
-const heroImageAlt = "Cooling units in a data center white space"
+const heroImageAlt = "Close-up of cooling fans with wire guards beside pipes, lit in blue and purple"
 
 export const metadata: Metadata = {
   title,

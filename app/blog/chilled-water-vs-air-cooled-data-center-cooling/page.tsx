@@ -14,7 +14,7 @@ const title = "Chilled Water vs Air-Cooled Cooling for Data Centers"
 const description = "How water-cooled (chilled water with cooling towers) and air-cooled chiller systems compare for data centers: efficiency, water use, climate, maintenance and electrical load."
 
 const heroImageSrc = "/data-center-hot-cold-aisle.jpg"
-const heroImageAlt = "Chiller plant serving a data center"
+const heroImageAlt = "Close-up of cooling fans with wire guards beside pipes, lit in blue and purple"
 
 export const metadata: Metadata = {
   title,

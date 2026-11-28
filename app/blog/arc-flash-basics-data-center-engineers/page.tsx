@@ -14,7 +14,7 @@ const title = "Arc Flash Basics for Data Center Engineers"
 const description = "What arc flash is, how incident energy is estimated, how it ties to protection settings, and the main ways to reduce the hazard."
 
 const heroImageSrc = "/data-center-protection-relay.jpg"
-const heroImageAlt = "Switchgear with arc flash warning labels"
+const heroImageAlt = "Close-up of a protection relay with a digital display, status lights and buttons on a panel door"
 
 export const metadata: Metadata = {
   title,

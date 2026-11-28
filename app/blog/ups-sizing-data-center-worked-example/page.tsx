@@ -15,7 +15,7 @@ const description =
   "Step-by-step UPS sizing for a 1,200 kW critical load: losses, battery charging, growth margin, power factor, and how N, N+1 and 2N module choices change normal and post-failure loading. All assumptions are stated."
 
 const heroImageSrc = "/data-center-ups-topologies.jpg"
-const heroImageAlt = "UPS modules in a data center electrical room"
+const heroImageAlt = "Black-and-white close-up of an equipment panel with ON, RUN, FAULT and RESET indicators"
 
 export const metadata: Metadata = {
   title,

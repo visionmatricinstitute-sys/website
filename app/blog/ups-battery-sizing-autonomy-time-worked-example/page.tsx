@@ -14,7 +14,7 @@ const title = "UPS Battery Sizing and Autonomy Time: A First-Pass Worked Example
 const description = "How to estimate the battery energy a UPS needs for a given autonomy time: load per module, inverter efficiency, aging and design factors, with a worked example and why final sizing uses the manufacturer's discharge tables."
 
 const heroImageSrc = "/data-center-ups-topologies.jpg"
-const heroImageAlt = "UPS battery cabinets in a data center battery room"
+const heroImageAlt = "Black-and-white close-up of an equipment panel with ON, RUN, FAULT and RESET indicators"
 
 export const metadata: Metadata = {
   title,

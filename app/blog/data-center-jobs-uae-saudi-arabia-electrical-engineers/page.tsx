@@ -14,7 +14,7 @@ const title = "Data Center Jobs in the UAE and Saudi Arabia for Electrical Engin
 const description = "What roles exist on Gulf data center projects, the kinds of employers, what they typically look for, and how to prepare an application, without quoting job counts or pay."
 
 const heroImageSrc = "/data-center-electrical-engineer-career.jpg"
-const heroImageAlt = "Data center construction site in the Gulf region"
+const heroImageAlt = "Engineer's desk with two monitors showing a single-line diagram and a 3D model, a hard hat and drawings"
 
 export const metadata: Metadata = {
   title,

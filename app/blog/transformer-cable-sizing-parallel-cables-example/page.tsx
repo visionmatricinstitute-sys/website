@@ -14,7 +14,7 @@ const title = "Transformer Cable Sizing: LV Secondary Cables in Parallel"
 const description = "How to size the cables from a distribution transformer to its LV switchboard: full-load current, parallel runs, short-circuit withstand and voltage drop, with a worked example."
 
 const heroImageSrc = "/data-center-cable-sizing.jpg"
-const heroImageAlt = "Transformer secondary cables entering an LV switchboard"
+const heroImageAlt = "Color-banded cables running along metal trays into a grey panel, with server racks to one side"
 
 export const metadata: Metadata = {
   title,

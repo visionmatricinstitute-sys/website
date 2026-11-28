@@ -14,7 +14,7 @@ const title = "Data Center Commissioning Levels (L1 to L5) Explained"
 const description = "The commonly used five levels of data center commissioning, from factory testing to integrated systems testing, what each proves, who is involved, and why the last level matters most."
 
 const heroImageSrc = "/data-center-protection-relay.jpg"
-const heroImageAlt = "Engineers testing electrical equipment during commissioning"
+const heroImageAlt = "Close-up of a protection relay with a digital display, status lights and buttons on a panel door"
 
 export const metadata: Metadata = {
   title,

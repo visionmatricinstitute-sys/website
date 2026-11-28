@@ -14,7 +14,7 @@ const title = "STS vs ATS: Transfer Switches in a Data Center"
 const description = "What a static transfer switch (STS) and an automatic transfer switch (ATS) each do, how they differ in speed and role, where each sits in a data center power chain, and how to choose between them."
 
 const heroImageSrc = "/data-center-redundancy-explained.jpg"
-const heroImageAlt = "Transfer switch equipment in a data center electrical room"
+const heroImageAlt = "Row of miniature circuit breakers with blue wiring in a distribution board"
 
 export const metadata: Metadata = {
   title,

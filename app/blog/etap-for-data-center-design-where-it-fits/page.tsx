@@ -14,7 +14,7 @@ const title = "ETAP for Data Center Design: Where It Fits"
 const description = "What ETAP is used for in data center electrical design: short-circuit, load flow, protection coordination and arc-flash studies, and how studies connect to the single-line diagram."
 
 const heroImageSrc = "/data-center-single-line-diagram.jpg"
-const heroImageAlt = "Electrical power system model in study software"
+const heroImageAlt = "Surge protective devices, circuit breakers, relays and terminal blocks inside an electrical control panel"
 
 export const metadata: Metadata = {
   title,

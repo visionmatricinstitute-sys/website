@@ -14,7 +14,7 @@ const title = "Generator Sizing for a Data Center: A Worked Example"
 const description = "Step-by-step diesel generator sizing for a data center: UPS input load, cooling and auxiliary load, margin, kVA rating, and N+1 set count, with every assumption stated and the failure case checked."
 
 const heroImageSrc = "/data-center-ups-topologies.jpg"
-const heroImageAlt = "Standby diesel generator sets serving a data center"
+const heroImageAlt = "Black-and-white close-up of an equipment panel with ON, RUN, FAULT and RESET indicators"
 
 export const metadata: Metadata = {
   title,

@@ -14,7 +14,7 @@ const title = "Revit MEP Course for Data Centers: Syllabus and Outcomes"
 const description = "What to look for in a Revit electrical course, and the syllabus of the VMI BIM and Revit training: twelve modules from BIM fundamentals to a final data center project."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "BIM and Revit training classroom"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

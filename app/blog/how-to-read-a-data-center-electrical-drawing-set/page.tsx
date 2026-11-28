@@ -14,7 +14,7 @@ const title = "How to Read a Data Center Electrical Drawing Set"
 const description = "A practical order for reading an electrical drawing set: title blocks and legends, the single-line diagram, layouts, schedules and specifications, and how to cross-check them."
 
 const heroImageSrc = "/data-center-single-line-diagram.jpg"
-const heroImageAlt = "An electrical drawing set open on a desk"
+const heroImageAlt = "Surge protective devices, circuit breakers, relays and terminal blocks inside an electrical control panel"
 
 export const metadata: Metadata = {
   title,

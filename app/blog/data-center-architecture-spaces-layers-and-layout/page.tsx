@@ -14,7 +14,7 @@ const title = "Data Center Architecture: Spaces, Layers and Layout"
 const description = "How a data center is organised physically: the white space, power and cooling rooms, support spaces, and how the architectural layout follows the power and cooling paths."
 
 const heroImageSrc = "/data-center-redundancy-explained.jpg"
-const heroImageAlt = "Plan of a data center showing halls and support rooms"
+const heroImageAlt = "Row of miniature circuit breakers with blue wiring in a distribution board"
 
 export const metadata: Metadata = {
   title,

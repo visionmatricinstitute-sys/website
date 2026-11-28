@@ -14,7 +14,7 @@ const title = "Load Flow Study Explained for Data Center Electrical Design"
 const description = "What a load flow (power flow) study calculates, the inputs it needs, the scenarios to run in a data center, and how to read the results."
 
 const heroImageSrc = "/data-center-single-line-diagram.jpg"
-const heroImageAlt = "Single-line diagram used as the model for a load flow study"
+const heroImageAlt = "Surge protective devices, circuit breakers, relays and terminal blocks inside an electrical control panel"
 
 export const metadata: Metadata = {
   title,

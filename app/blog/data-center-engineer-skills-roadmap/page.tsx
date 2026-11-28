@@ -14,7 +14,7 @@ const title = "Data Center Engineer Skills Roadmap"
 const description = "The skills a data center electrical engineer builds, in order: fundamentals, power chain, calculations, drawings, studies, software and communication."
 
 const heroImageSrc = "/data-center-electrical-engineer-career.jpg"
-const heroImageAlt = "Skills of a data center engineer mapped on a whiteboard"
+const heroImageAlt = "Engineer's desk with two monitors showing a single-line diagram and a 3D model, a hard hat and drawings"
 
 export const metadata: Metadata = {
   title,

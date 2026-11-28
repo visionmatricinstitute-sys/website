@@ -14,7 +14,7 @@ const title = "NFPA 75 and NFPA 76: Fire Protection for IT and Telecom Spaces"
 const description = "What NFPA 75 and NFPA 76 cover for the protection of IT equipment and telecommunications facilities, and how fire detection and suppression are usually arranged in a data hall."
 
 const heroImageSrc = "/data-center-hot-cold-aisle.jpg"
-const heroImageAlt = "Fire detection and suppression in a data hall"
+const heroImageAlt = "Close-up of cooling fans with wire guards beside pipes, lit in blue and purple"
 
 export const metadata: Metadata = {
   title,

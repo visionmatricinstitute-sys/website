@@ -14,7 +14,7 @@ const title = "AutoCAD Electrical Drawing for Beginners"
 const description = "The basics of producing electrical drawings in AutoCAD: layers, symbols and blocks, scales and layouts, and good habits for a drawing set."
 
 const heroImageSrc = "/autocad-training.png"
-const heroImageAlt = "Electrical drawing being prepared in AutoCAD"
+const heroImageAlt = "Students at computers in a classroom, with instructors beside large screens during an AutoCAD lesson"
 
 export const metadata: Metadata = {
   title,

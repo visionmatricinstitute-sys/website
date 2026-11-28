@@ -14,7 +14,7 @@ const title = "UPS Commissioning and Load Bank Testing"
 const description = "What UPS commissioning covers: installation checks, load bank steps, transfer to battery and bypass, battery discharge, parallel load sharing and alarms, with notes on doing it safely."
 
 const heroImageSrc = "/data-center-ups-topologies.jpg"
-const heroImageAlt = "UPS under test with a load bank"
+const heroImageAlt = "Black-and-white close-up of an equipment panel with ON, RUN, FAULT and RESET indicators"
 
 export const metadata: Metadata = {
   title,

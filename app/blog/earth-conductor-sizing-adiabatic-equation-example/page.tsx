@@ -14,7 +14,7 @@ const title = "Earth Cable Size Calculation: The Adiabatic Equation Explained"
 const description = "How to size an earthing (protective) conductor with the adiabatic equation S = I√t / k, with a worked example, where k comes from, and what the calculation does not cover."
 
 const heroImageSrc = "/data-center-cable-sizing.jpg"
-const heroImageAlt = "Earth conductors and earthing bars in a data center"
+const heroImageAlt = "Color-banded cables running along metal trays into a grey panel, with server racks to one side"
 
 export const metadata: Metadata = {
   title,

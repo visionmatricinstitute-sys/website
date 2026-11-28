@@ -14,7 +14,7 @@ const title = "Switchgear Testing and Commissioning Checklist"
 const description = "A practical checklist for testing and commissioning MV and LV switchgear: visual and mechanical checks, insulation and contact resistance, protection tests, interlocks and energisation."
 
 const heroImageSrc = "/data-center-protection-relay.jpg"
-const heroImageAlt = "Engineer testing switchgear during commissioning"
+const heroImageAlt = "Close-up of a protection relay with a digital display, status lights and buttons on a panel door"
 
 export const metadata: Metadata = {
   title,
