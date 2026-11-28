@@ -15,7 +15,7 @@ const description =
 
 const heroImageSrc = "/data-center-pdu-explained.jpg"
 const heroImageAlt =
-  "An open industrial electrical distribution cabinet with organized circuit breakers, terminal blocks, and power distribution modules — the same equipment class a data center floor-mounted PDU is built from"
+  "Open industrial control cabinet with controller modules, network switches, terminals and color-coded wiring"
 
 export const metadata: Metadata = {
   title,

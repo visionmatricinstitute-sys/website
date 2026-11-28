@@ -14,7 +14,7 @@ const title = "Navisworks Clash Detection Workflow"
 const description = "How clash detection works in Navisworks: federating models, setting clash tests, reviewing and grouping results, assigning fixes and tracking resolution."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "Clash detection results in Navisworks"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

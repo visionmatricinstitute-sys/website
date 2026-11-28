@@ -14,7 +14,7 @@ const title = "Data Center Certifications: What Is Worth It"
 const description = "An overview of the kinds of data center certifications available to engineers, what each type proves, and how to decide which to pursue, without endorsing a single credential."
 
 const heroImageSrc = "/data-center-electrical-engineer-career.jpg"
-const heroImageAlt = "Certificates and credentials for data center professionals"
+const heroImageAlt = "Engineer's desk with two monitors showing a single-line diagram and a 3D model, a hard hat and drawings"
 
 export const metadata: Metadata = {
   title,

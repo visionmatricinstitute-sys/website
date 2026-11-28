@@ -14,7 +14,7 @@ const title = "MEP Engineer to Data Center Engineer: A Transition Guide"
 const description = "How an MEP engineer from buildings can move into data centers: what carries over, what is new, and a practical plan to fill the gap."
 
 const heroImageSrc = "/data-center-electrical-engineer-career.jpg"
-const heroImageAlt = "MEP engineer reviewing data center drawings"
+const heroImageAlt = "Engineer's desk with two monitors showing a single-line diagram and a 3D model, a hard hat and drawings"
 
 export const metadata: Metadata = {
   title,

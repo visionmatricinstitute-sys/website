@@ -14,7 +14,7 @@ const title = "Site Engineer in Data Center Projects"
 const description = "What a data center site engineer does day to day: installation supervision, inspection, quality control, coordination and handover support."
 
 const heroImageSrc = "/data-center-electrical-engineer-career.jpg"
-const heroImageAlt = "A site engineer inspecting electrical installation work in a data center"
+const heroImageAlt = "Engineer's desk with two monitors showing a single-line diagram and a 3D model, a hard hat and drawings"
 
 export const metadata: Metadata = {
   title,

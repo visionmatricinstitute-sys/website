@@ -14,7 +14,7 @@ const title = "Neutral Conductor Sizing with Harmonics in Data Centers"
 const description = "Why the neutral can carry more current than the phases in a three-phase four-wire system with non-linear loads, a worked example, and how to size and protect the neutral."
 
 const heroImageSrc = "/data-center-cable-sizing.jpg"
-const heroImageAlt = "Neutral busbar in an LV distribution board"
+const heroImageAlt = "Color-banded cables running along metal trays into a grey panel, with server racks to one side"
 
 export const metadata: Metadata = {
   title,

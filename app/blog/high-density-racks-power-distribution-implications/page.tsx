@@ -14,7 +14,7 @@ const title = "High-Density Racks: Power Distribution Implications"
 const description = "What changes in power distribution when racks draw far more power: feeder and busway sizing, PDUs, three-phase distribution, cable and heat issues, and redundancy."
 
 const heroImageSrc = "/data-center-pdu-explained.jpg"
-const heroImageAlt = "High-density rack power distribution units"
+const heroImageAlt = "Open industrial control cabinet with controller modules, network switches, terminals and color-coded wiring"
 
 export const metadata: Metadata = {
   title,

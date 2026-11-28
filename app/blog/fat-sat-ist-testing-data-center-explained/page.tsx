@@ -14,7 +14,7 @@ const title = "FAT, SAT and IST in Data Center Projects Explained"
 const description = "What factory acceptance testing (FAT), site acceptance testing (SAT) and integrated systems testing (IST) each prove, in what order they happen, and who signs them off."
 
 const heroImageSrc = "/data-center-protection-relay.jpg"
-const heroImageAlt = "Test equipment connected to switchgear during acceptance testing"
+const heroImageAlt = "Close-up of a protection relay with a digital display, status lights and buttons on a panel door"
 
 export const metadata: Metadata = {
   title,

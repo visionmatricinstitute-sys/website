@@ -14,7 +14,7 @@ const title = "Lithium-ion vs VRLA Batteries for UPS"
 const description = "How lithium-ion and valve-regulated lead-acid (VRLA) batteries compare for UPS use: footprint, life, cost, maintenance, temperature and safety considerations."
 
 const heroImageSrc = "/data-center-ups-topologies.jpg"
-const heroImageAlt = "Battery cabinets for a UPS system"
+const heroImageAlt = "Black-and-white close-up of an equipment panel with ON, RUN, FAULT and RESET indicators"
 
 export const metadata: Metadata = {
   title,

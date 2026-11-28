@@ -14,7 +14,7 @@ const title = "AI vs Traditional Data Center Electrical Design"
 const description = "How electrical design differs for AI data centers: load size and profile, density, redundancy choices, power quality, and what stays the same."
 
 const heroImageSrc = "/data-center-single-line-diagram.jpg"
-const heroImageAlt = "Single-line diagram of a large data center power system"
+const heroImageAlt = "Surge protective devices, circuit breakers, relays and terminal blocks inside an electrical control panel"
 
 export const metadata: Metadata = {
   title,

@@ -14,7 +14,7 @@ const title = "Capstone Project: Designing a 10 MW Tier III Data Center"
 const description = "What a full data center design project involves, from load and tier target to single-line diagram, sizing, layouts and testing, and how the VMI program ends with a 10 MW Tier III capstone."
 
 const heroImageSrc = "/electrical-design-data-center.jpg"
-const heroImageAlt = "Capstone project design review for a data center"
+const heroImageAlt = "Illustration of a blue-lit data hall with equipment cabinets, overhead cable trays and two people on a raised platform"
 
 export const metadata: Metadata = {
   title,

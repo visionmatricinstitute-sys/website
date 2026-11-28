@@ -14,7 +14,7 @@ const title = "Cable Tray Sizing: Fill Calculation Example"
 const description = "How to estimate the cable tray width for a bundle of power cables from cable diameters, fill ratio and usable depth, with a worked example and the other checks (weight, spacing, derating) that also govern tray selection."
 
 const heroImageSrc = "/data-center-cable-sizing.jpg"
-const heroImageAlt = "Cable trays carrying power cables above a data center aisle"
+const heroImageAlt = "Color-banded cables running along metal trays into a grey panel, with server racks to one side"
 
 export const metadata: Metadata = {
   title,

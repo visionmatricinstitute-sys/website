@@ -14,7 +14,7 @@ const title = "As-Built BIM for Data Centers"
 const description = "What an as-built BIM model is, why it matters for operations, how to capture changes during construction, and the common gaps."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "As-built BIM model used for data center operations"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

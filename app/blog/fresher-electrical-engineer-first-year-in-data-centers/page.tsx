@@ -14,7 +14,7 @@ const title = "Fresher Electrical Engineer: Starting in Data Centers"
 const description = "A practical guide for new electrical engineering graduates: what to learn first, what roles to look for, and how to build evidence of skill before the first job."
 
 const heroImageSrc = "/data-center-electrical-engineer-career.jpg"
-const heroImageAlt = "A new graduate engineer learning on a data center project"
+const heroImageAlt = "Engineer's desk with two monitors showing a single-line diagram and a 3D model, a hard hat and drawings"
 
 export const metadata: Metadata = {
   title,

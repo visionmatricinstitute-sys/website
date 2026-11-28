@@ -14,7 +14,7 @@ const title = "Data Center BIM: Why It Matters"
 const description = "What BIM adds to data center projects: coordination, clash detection, quantities, documentation and handover data, and where electrical engineers fit in."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "A 3D building information model of a data center"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

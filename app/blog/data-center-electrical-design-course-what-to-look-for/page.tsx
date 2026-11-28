@@ -14,7 +14,7 @@ const title = "Data Center Electrical Design Course: What to Look For"
 const description = "How to judge a data center electrical design course: curriculum, calculations, drawings and software, a project, instructors, delivery and what you can show afterwards."
 
 const heroImageSrc = "/electrical-design-data-center.jpg"
-const heroImageAlt = "Learners in a data center electrical design course"
+const heroImageAlt = "Illustration of a blue-lit data hall with equipment cabinets, overhead cable trays and two people on a raised platform"
 
 export const metadata: Metadata = {
   title,

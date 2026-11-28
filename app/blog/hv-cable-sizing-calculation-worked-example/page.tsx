@@ -14,7 +14,7 @@ const title = "HV Cable Sizing Calculation: A Worked Example"
 const description = "How to size an HV (11 kV) cable: design current, derating, voltage drop and short-circuit withstand, with a worked example showing why the fault level often decides the conductor size."
 
 const heroImageSrc = "/data-center-cable-sizing.jpg"
-const heroImageAlt = "High voltage cable run feeding a data center transformer"
+const heroImageAlt = "Color-banded cables running along metal trays into a grey panel, with server racks to one side"
 
 export const metadata: Metadata = {
   title,

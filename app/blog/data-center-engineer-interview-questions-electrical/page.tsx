@@ -14,7 +14,7 @@ const title = "Data Center Electrical Engineer Interview Questions and Answers"
 const description = "Common technical interview questions for data center electrical roles with concise, correct answers: redundancy, UPS, generators, earthing, protection and calculations."
 
 const heroImageSrc = "/data-center-electrical-engineer-career.jpg"
-const heroImageAlt = "Interview preparation for a data center electrical engineering role"
+const heroImageAlt = "Engineer's desk with two monitors showing a single-line diagram and a 3D model, a hard hat and drawings"
 
 export const metadata: Metadata = {
   title,

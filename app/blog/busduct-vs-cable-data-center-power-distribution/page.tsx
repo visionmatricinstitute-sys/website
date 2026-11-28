@@ -14,7 +14,7 @@ const title = "Busduct vs Cable for Data Center Power Distribution"
 const description = "How busduct (busway) and cables compare for data center distribution: capacity, flexibility, installation, fault performance and cost drivers, and when each is usually chosen."
 
 const heroImageSrc = "/data-center-mv-lv-distribution.jpg"
-const heroImageAlt = "Busduct run above a data center aisle"
+const heroImageAlt = "Electrical room with switchgear panels, a dry-type transformer with copper busbars and switchboards"
 
 export const metadata: Metadata = {
   title,

@@ -14,7 +14,7 @@ const title = "Overcurrent Relay Settings: IDMT Curve Worked Example"
 const description = "How to set an overcurrent relay: pickup current, time multiplier and the IEC standard inverse curve, with a worked example of operating time at a fault and how grading margins work."
 
 const heroImageSrc = "/data-center-protection-relay.jpg"
-const heroImageAlt = "Overcurrent relay settings on a protection relay display"
+const heroImageAlt = "Close-up of a protection relay with a digital display, status lights and buttons on a panel door"
 
 export const metadata: Metadata = {
   title,

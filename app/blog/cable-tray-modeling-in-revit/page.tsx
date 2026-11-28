@@ -14,7 +14,7 @@ const title = "Cable Tray Modeling in Revit"
 const description = "How cable trays are modelled in Revit: tray types and fittings, routing and elevations, clearances, and checking fill and weight outside the model."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "Cable trays modelled in Revit above a data hall"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

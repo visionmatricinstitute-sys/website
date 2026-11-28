@@ -14,7 +14,7 @@ const title = "Lightning Protection for Data Centers: Basics"
 const description = "How lightning protection for a data center is designed: risk assessment, external protection, bonding and surge protective devices, with the common mistakes."
 
 const heroImageSrc = "/data-center-earthing-bonding.jpg"
-const heroImageAlt = "Lightning protection and earthing arrangements for a data center building"
+const heroImageAlt = "Copper earth bar with green and yellow bonding conductors in a data hall"
 
 export const metadata: Metadata = {
   title,

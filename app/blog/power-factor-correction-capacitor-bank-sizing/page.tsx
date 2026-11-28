@@ -14,7 +14,7 @@ const title = "Power Factor Correction: Sizing the Capacitor Bank"
 const description = "How to size a power factor correction capacitor bank in kvar, with a worked example, what changes in a data center with UPS and drives, and the harmonic resonance risk to check before installing."
 
 const heroImageSrc = "/data-center-mv-lv-distribution.jpg"
-const heroImageAlt = "Low voltage switchboard with a capacitor bank"
+const heroImageAlt = "Electrical room with switchgear panels, a dry-type transformer with copper busbars and switchboards"
 
 export const metadata: Metadata = {
   title,

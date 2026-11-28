@@ -14,7 +14,7 @@ const title = "Electrical Load Schedule: How to Build One"
 const description = "What an electrical load schedule contains, how to calculate connected and demand load, how it feeds transformer and generator sizing, and common mistakes."
 
 const heroImageSrc = "/data-center-single-line-diagram.jpg"
-const heroImageAlt = "Electrical load schedule next to a single-line diagram"
+const heroImageAlt = "Surge protective devices, circuit breakers, relays and terminal blocks inside an electrical control panel"
 
 export const metadata: Metadata = {
   title,

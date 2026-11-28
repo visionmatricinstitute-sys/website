@@ -14,7 +14,7 @@ const title = "Data Center Construction Phases Explained"
 const description = "The usual phases of a data center project from concept to handover: planning, design, procurement, construction, installation, commissioning and operations, with the electrical deliverables in each."
 
 const heroImageSrc = "/hero-data-center.jpg"
-const heroImageAlt = "Data center under construction"
+const heroImageAlt = "Illustration of a data hall corridor with server racks, a glass control room and a Vision Matrix Institute sign"
 
 export const metadata: Metadata = {
   title,

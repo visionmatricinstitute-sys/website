@@ -14,7 +14,7 @@ const title = "Revit Electrical Families: Creating and Managing"
 const description = "What Revit families are, how electrical equipment families are structured, what makes a good one, and how to manage a library."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "Electrical equipment families in a Revit library"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

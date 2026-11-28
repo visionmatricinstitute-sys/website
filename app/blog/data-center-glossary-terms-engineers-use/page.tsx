@@ -14,7 +14,7 @@ const title = "Data Center Glossary: Terms Engineers Use"
 const description = "A plain-language glossary of data center and electrical design terms, from availability and ATS to white space and WUE, with links to detailed guides."
 
 const heroImageSrc = "/hero-data-center.jpg"
-const heroImageAlt = "Data center terminology reference"
+const heroImageAlt = "Illustration of a data hall corridor with server racks, a glass control room and a Vision Matrix Institute sign"
 
 export const metadata: Metadata = {
   title,

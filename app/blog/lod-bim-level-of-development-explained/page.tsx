@@ -14,7 +14,7 @@ const title = "LOD in BIM: LOD 100 to 500 Explained"
 const description = "What Level of Development means in BIM, how LOD 100 to 500 are usually described, how it differs from level of information, and how to use it in a project."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "BIM model elements shown at increasing levels of development"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

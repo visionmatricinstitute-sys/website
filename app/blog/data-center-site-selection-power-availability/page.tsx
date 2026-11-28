@@ -14,7 +14,7 @@ const title = "Data Center Site Selection: Power Availability and Other Factors"
 const description = "The factors that decide where a data center is built: power availability and quality, connectivity, water, climate, hazards, land and permits, and how to compare sites."
 
 const heroImageSrc = "/hero-data-center.jpg"
-const heroImageAlt = "Aerial view of a data center site and nearby substation"
+const heroImageAlt = "Illustration of a data hall corridor with server racks, a glass control room and a Vision Matrix Institute sign"
 
 export const metadata: Metadata = {
   title,

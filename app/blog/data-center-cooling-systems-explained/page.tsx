@@ -14,7 +14,7 @@ const title = "Data Center Cooling Systems Explained"
 const description = "How data center cooling works: heat removal paths, air-cooled and water-cooled approaches, CRAH and CRAC units, chillers, containment and liquid cooling, and how cooling choices tie back to electrical load."
 
 const heroImageSrc = "/data-center-hot-cold-aisle.jpg"
-const heroImageAlt = "Hot aisle and cold aisle arrangement in a data center"
+const heroImageAlt = "Close-up of cooling fans with wire guards beside pipes, lit in blue and purple"
 
 export const metadata: Metadata = {
   title,

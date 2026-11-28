@@ -14,7 +14,7 @@ const title = "Data Center Electrical Engineer Salary in India: What Drives It"
 const description = "What determines a data center electrical engineer's pay in India, the factors that move it, and how to check current ranges honestly rather than trusting a single number."
 
 const heroImageSrc = "/data-center-electrical-engineer-career.jpg"
-const heroImageAlt = "A data center electrical engineer reviewing project drawings"
+const heroImageAlt = "Engineer's desk with two monitors showing a single-line diagram and a 3D model, a hard hat and drawings"
 
 export const metadata: Metadata = {
   title,

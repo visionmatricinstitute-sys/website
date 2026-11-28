@@ -14,7 +14,7 @@ const title = "Harmonics in Data Centers: Sources and Mitigation"
 const description = "Where harmonics come from in a data center, what they do to transformers, neutrals and capacitors, and the common ways to limit them."
 
 const heroImageSrc = "/data-center-ct-pt-relay.jpg"
-const heroImageAlt = "Power quality monitoring equipment in a data center"
+const heroImageAlt = "Open electrical panel with a protection relay on its door and current transformers on color-coded busbars"
 
 export const metadata: Metadata = {
   title,

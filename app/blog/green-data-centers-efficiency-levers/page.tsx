@@ -14,7 +14,7 @@ const title = "Green Data Centers: Efficiency Levers"
 const description = "The main ways a data center can reduce its energy, water and carbon impact: efficient cooling, power chain, load management, heat reuse and cleaner supply, with the standard metrics."
 
 const heroImageSrc = "/data-center-pue-explained.jpg"
-const heroImageAlt = "Energy-efficient data center cooling and power"
+const heroImageAlt = "Cooling towers with large round fan guards on a rooftop"
 
 export const metadata: Metadata = {
   title,

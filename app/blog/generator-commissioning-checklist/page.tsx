@@ -14,7 +14,7 @@ const title = "Generator Commissioning Checklist"
 const description = "A checklist for commissioning a standby diesel generator set: pre-start checks, fuel and cooling, start and transfer time, load bank and step-load tests, paralleling and ATS integration."
 
 const heroImageSrc = "/data-center-ups-vs-generator.jpg"
-const heroImageAlt = "Standby generator set during commissioning"
+const heroImageAlt = "Row of power cabinets beside a diesel generator set seen through an open doorway"
 
 export const metadata: Metadata = {
   title,

@@ -14,7 +14,7 @@ const title = "Data Center Lighting Design: Lux Level Calculation Example"
 const description = "How to estimate the number of luminaires for a room with the lumen method, with a worked example using stated assumptions, and the other lighting design checks."
 
 const heroImageSrc = "/data-center-cable-sizing.jpg"
-const heroImageAlt = "Lighting above a data center aisle"
+const heroImageAlt = "Color-banded cables running along metal trays into a grey panel, with server racks to one side"
 
 export const metadata: Metadata = {
   title,

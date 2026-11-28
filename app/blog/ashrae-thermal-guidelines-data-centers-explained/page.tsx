@@ -14,7 +14,7 @@ const title = "ASHRAE Thermal Guidelines for Data Centers Explained"
 const description = "What the ASHRAE TC 9.9 thermal guidelines define, the equipment classes and the recommended and allowable ranges, and why they matter to cooling design."
 
 const heroImageSrc = "/data-center-hot-cold-aisle.jpg"
-const heroImageAlt = "Cold aisle air supply temperature measurement"
+const heroImageAlt = "Close-up of cooling fans with wire guards beside pipes, lit in blue and purple"
 
 export const metadata: Metadata = {
   title,

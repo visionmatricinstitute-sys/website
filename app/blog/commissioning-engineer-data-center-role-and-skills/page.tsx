@@ -14,7 +14,7 @@ const title = "Data Center Commissioning Engineer: Role and Skills"
 const description = "What a data center commissioning engineer does, the skills the role needs, a typical week on a project, and how to move into it from design or site work."
 
 const heroImageSrc = "/data-center-electrical-engineer-career.jpg"
-const heroImageAlt = "A commissioning engineer testing data center electrical equipment"
+const heroImageAlt = "Engineer's desk with two monitors showing a single-line diagram and a 3D model, a hard hat and drawings"
 
 export const metadata: Metadata = {
   title,

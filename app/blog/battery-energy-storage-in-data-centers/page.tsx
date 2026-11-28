@@ -14,7 +14,7 @@ const title = "Battery Energy Storage in Data Centers"
 const description = "What battery energy storage systems (BESS) can do in a data center beyond UPS backup, the engineering and safety questions, and where it makes sense."
 
 const heroImageSrc = "/data-center-ups-topologies.jpg"
-const heroImageAlt = "Battery energy storage system alongside data center power equipment"
+const heroImageAlt = "Black-and-white close-up of an equipment panel with ON, RUN, FAULT and RESET indicators"
 
 export const metadata: Metadata = {
   title,

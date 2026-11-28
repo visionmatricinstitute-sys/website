@@ -14,7 +14,7 @@ const title = "Revit vs AutoCAD for Electrical Design"
 const description = "How Revit and AutoCAD differ for electrical design work: model versus drawing, coordination, documentation and effort, and when each is the better fit."
 
 const heroImageSrc = "/bim-training.jpg"
-const heroImageAlt = "Electrical design in Revit and AutoCAD side by side"
+const heroImageAlt = "Illustration of three people around a table with a holographic building model and data screens"
 
 export const metadata: Metadata = {
   title,

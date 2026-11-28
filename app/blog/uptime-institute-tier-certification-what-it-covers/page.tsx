@@ -14,7 +14,7 @@ const title = "Uptime Institute Tier Certification: What It Covers"
 const description = "What Uptime Institute Tier certification is, the stages it covers, what it does and does not assess, and what it means for design teams."
 
 const heroImageSrc = "/data-center-tier-classification.jpg"
-const heroImageAlt = "Data center under Tier certification review"
+const heroImageAlt = "Rows of white enclosed cabinets seen from above, with black rails hanging overhead"
 
 export const metadata: Metadata = {
   title,
