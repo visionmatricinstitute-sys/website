@@ -3,6 +3,7 @@ import { createServiceClient } from "@/lib/supabase/service"
 import { findOrCreateAuthUserByEmail } from "@/lib/supabase/admin-auth"
 import { isValidPhone } from "@/lib/phone"
 import { verifyCaptcha, clientIp } from "@/lib/turnstile"
+import { readJsonBody } from "@/lib/request-json"
 
 // Guest checkout: unlike /api/razorpay/create-order, this route does NOT require
 // an existing session — the visitor is paying for a course before they have an
@@ -12,9 +13,23 @@ import { verifyCaptcha, clientIp } from "@/lib/turnstile"
 // row -> student_id/course_id) still has a real student_id to enrol once
 // Razorpay confirms the payment. No changes were needed to the webhook route.
 export async function POST(request: Request) {
-  const { courseSlug, fullName, email, phone, captchaToken } = await request.json()
+  // Emergency stop for guest checkout. Deliberately different from the check in
+  // /api/razorpay/create-order (which needs the flag to be exactly "true"): here only an
+  // explicit "false" pauses, so merging this change cannot switch off a checkout that works
+  // today. To stop new guest orders, set NEXT_PUBLIC_PAYMENTS_ENABLED=false in Vercel.
+  if (process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "false") {
+    return NextResponse.json({ error: "Online payment is temporarily paused." }, { status: 503 })
+  }
 
-  if (!courseSlug || !fullName || !email || !phone) {
+  const fields: Record<string, unknown> = (await readJsonBody(request)) ?? {}
+  const { courseSlug, fullName, email, phone, captchaToken } = fields
+
+  if (
+    typeof courseSlug !== "string" || !courseSlug ||
+    typeof fullName !== "string" || !fullName ||
+    typeof email !== "string" || !email ||
+    typeof phone !== "string" || !phone
+  ) {
     return NextResponse.json({ error: "Name, email, phone and course are required" }, { status: 400 })
   }
   if (!isValidPhone(phone)) {
@@ -41,9 +56,8 @@ export async function POST(request: Request) {
   }
 
   let userId: string
-  let isNewAccount: boolean
   try {
-    ;({ userId, isNewAccount } = await findOrCreateAuthUserByEmail(email, fullName))
+    ;({ userId } = await findOrCreateAuthUserByEmail(email, fullName))
   } catch (err) {
     console.error("Guest checkout — account lookup/creation failed:", err)
     return NextResponse.json({ error: "Could not set up your account. Please try again." }, { status: 500 })
@@ -56,15 +70,25 @@ export async function POST(request: Request) {
     .eq("course_id", course.id)
     .maybeSingle()
   if (existingEnrollment) {
+    // Anyone can type any email on this public page, so the message must not confirm that this
+    // email has an account or an enrolment. A genuine returning student is told to sign in.
     return NextResponse.json(
-      { error: "This email is already enrolled in this course. Sign in to access it." },
+      {
+        error:
+          "We could not start this order. If you have already enrolled with this email, please sign in to your dashboard.",
+      },
       { status: 409 },
     )
   }
 
-  // Keep the phone number on the profile — the trigger that creates it on
-  // signup only sets full_name from user_metadata, so this is a follow-up write.
-  await serviceClient.from("profiles").update({ phone }).eq("id", userId)
+  // Keep the phone number on the profile — the trigger that creates it on signup only sets
+  // full_name from user_metadata, so this is a follow-up write. Only fill it in when the
+  // profile has no phone yet: typing someone else's email here must not overwrite the number
+  // their account already holds.
+  const { data: profile } = await serviceClient.from("profiles").select("phone").eq("id", userId).maybeSingle()
+  if (!profile?.phone) {
+    await serviceClient.from("profiles").update({ phone }).eq("id", userId)
+  }
 
   const amount = course.price_amount
   const keyId = process.env.RAZORPAY_KEY_ID
@@ -112,6 +136,5 @@ export async function POST(request: Request) {
     amount,
     currency: course.price_currency || "INR",
     keyId,
-    isNewAccount,
   })
 }

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
 import { logAudit } from "@/lib/audit-log"
 
 async function requireAdmin() {
@@ -18,11 +19,28 @@ async function requireAdmin() {
   return { supabase, user }
 }
 
-export async function promoteToInstructor(studentId: string) {
-  const { supabase, user } = await requireAdmin()
-
-  const { error } = await supabase.from("profiles").update({ role: "instructor" }).eq("id", studentId)
+// Row-level security only lets a person edit their own profile row, so an admin's own session
+// cannot change someone else's role: the update matches 0 rows and reports no error. (This used
+// to show "success" and write an audit entry while changing nothing.) The change is therefore
+// made with the service-role client, only after requireAdmin() has passed, and it fails loudly
+// unless exactly one row changed. The database also refuses role changes from anyone who is not
+// an admin or the server (trigger block_profile_role_change).
+async function changeRole(personId: string, from: "student" | "instructor", to: "student" | "instructor") {
+  const service = createServiceClient()
+  const { data, error } = await service
+    .from("profiles")
+    .update({ role: to })
+    .eq("id", personId)
+    .eq("role", from)
+    .select("id")
   if (error) throw new Error(error.message)
+  if (!data || data.length !== 1) throw new Error(`Could not change the role: that person is not a ${from}.`)
+}
+
+export async function promoteToInstructor(studentId: string) {
+  const { user } = await requireAdmin()
+
+  await changeRole(studentId, "student", "instructor")
 
   await logAudit({ actorId: user.id, action: "instructor.promoted", entityType: "profile", entityId: studentId })
 
@@ -31,10 +49,9 @@ export async function promoteToInstructor(studentId: string) {
 }
 
 export async function demoteInstructor(instructorId: string) {
-  const { supabase, user } = await requireAdmin()
+  const { user } = await requireAdmin()
 
-  const { error } = await supabase.from("profiles").update({ role: "student" }).eq("id", instructorId)
-  if (error) throw new Error(error.message)
+  await changeRole(instructorId, "instructor", "student")
 
   await logAudit({ actorId: user.id, action: "instructor.demoted", entityType: "profile", entityId: instructorId })
 

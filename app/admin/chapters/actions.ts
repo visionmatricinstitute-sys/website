@@ -1,10 +1,10 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { requireStaff } from "@/lib/admin-students"
 
 export async function addChapter(moduleId: string, formData: FormData) {
-  const supabase = await createClient()
+  const supabase = await requireStaff()
   const title = String(formData.get("title") || "").trim()
   const videoUrl = String(formData.get("videoUrl") || "").trim() || null
   if (!title) throw new Error("Chapter title is required.")
@@ -24,7 +24,7 @@ export async function addChapter(moduleId: string, formData: FormData) {
 }
 
 export async function updateChapter(chapterId: string, formData: FormData) {
-  const supabase = await createClient()
+  const supabase = await requireStaff()
   const title = String(formData.get("title") || "").trim()
   const videoUrl = String(formData.get("videoUrl") || "").trim() || null
   if (!title) throw new Error("Chapter title is required.")
@@ -36,7 +36,7 @@ export async function updateChapter(chapterId: string, formData: FormData) {
 }
 
 export async function deleteChapter(chapterId: string) {
-  const supabase = await createClient()
+  const supabase = await requireStaff()
   const { error } = await supabase.from("chapters").delete().eq("id", chapterId)
   if (error) throw new Error(error.message)
 
@@ -44,7 +44,7 @@ export async function deleteChapter(chapterId: string) {
 }
 
 export async function moveChapter(moduleId: string, chapterId: string, direction: "up" | "down") {
-  const supabase = await createClient()
+  const supabase = await requireStaff()
   const { data: siblings } = await supabase
     .from("chapters")
     .select("id, order_index")

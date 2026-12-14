@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import crypto from "crypto"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { readJsonBody } from "@/lib/request-json"
 
 // This confirms payment from the browser's callback, for immediate UX
 // (redirect to the course right after paying). It is NOT the sole source of
@@ -15,8 +16,13 @@ export async function POST(request: Request) {
   } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: "Not signed in" }, { status: 401 })
 
-  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await request.json()
-  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+  const fields: Record<string, unknown> = (await readJsonBody(request)) ?? {}
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = fields
+  if (
+    typeof razorpay_order_id !== "string" || !razorpay_order_id ||
+    typeof razorpay_payment_id !== "string" || !razorpay_payment_id ||
+    typeof razorpay_signature !== "string" || !razorpay_signature
+  ) {
     return NextResponse.json({ error: "Missing payment details" }, { status: 400 })
   }
 

@@ -78,7 +78,7 @@ export async function appendDemoRequestToSheet(row: {
 
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(
     SHEET_RANGE,
-  )}:append?valueInputOption=USER_ENTERED`
+  )}:append?valueInputOption=RAW`
 
   const res = await fetch(url, {
     method: "POST",
@@ -116,7 +116,7 @@ export async function appendBrochureRequestToSheet(row: {
 
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(
     "Brochure Requests!A1",
-  )}:append?valueInputOption=USER_ENTERED`
+  )}:append?valueInputOption=RAW`
 
   const res = await fetch(url, {
     method: "POST",
