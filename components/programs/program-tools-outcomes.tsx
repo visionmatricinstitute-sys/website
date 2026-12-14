@@ -61,8 +61,8 @@ export function ProgramToolsOutcomes() {
               A career that scales with the digital economy.
             </h2>
             <p className="text-muted-foreground font-serif leading-relaxed">
-              Certified alumni move into the fastest-growing segment of electrical engineering — a credential that
-              opens doors generalist electrical engineers do not reach.
+              This program prepares you for specialist data center electrical design roles — a credential intended to
+              open doors that general electrical engineering experience alone may not.
             </p>
           </FadeIn>
 
