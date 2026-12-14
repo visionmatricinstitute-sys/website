@@ -6,12 +6,25 @@ import { createClient } from "@/lib/supabase/server"
 import { createZoomMeeting } from "@/lib/zoom"
 import { logAudit } from "@/lib/audit-log"
 
-export async function scheduleLiveClass(formData: FormData) {
+// Every action here checks for itself that the caller is an admin: a server action can be called
+// directly, without going through the admin pages or their layout. For scheduling this matters
+// most, because the Zoom meeting is created on VMI's Zoom account before any database rule is
+// consulted.
+async function requireAdminUser() {
   const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()
   if (!user) redirect("/login")
+
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle()
+  if (profile?.role !== "admin") throw new Error("Only admins can manage live classes.")
+
+  return { supabase, user }
+}
+
+export async function scheduleLiveClass(formData: FormData) {
+  const { supabase, user } = await requireAdminUser()
 
   const courseId = String(formData.get("courseId") || "")
   const title = String(formData.get("title") || "")
@@ -40,7 +53,6 @@ export async function scheduleLiveClass(formData: FormData) {
     duration_minutes: durationMinutes,
     zoom_meeting_id: meeting.meetingId,
     join_url: meeting.joinUrl,
-    start_url: meeting.startUrl,
     created_by: user.id,
   })
 
@@ -54,7 +66,7 @@ export async function scheduleLiveClass(formData: FormData) {
 // here because they are baked into the Zoom meeting created at scheduling time — to move a
 // session, delete it and schedule a new one.
 export async function updateLiveClass(classId: string, formData: FormData) {
-  const supabase = await createClient()
+  const { supabase } = await requireAdminUser()
   const title = String(formData.get("title") || "").trim()
   if (!title) throw new Error("Title is required.")
 
@@ -71,11 +83,7 @@ export async function updateLiveClass(classId: string, formData: FormData) {
 // Removes the session from VMI. The Zoom meeting itself is not cancelled by this — cancel it
 // in Zoom if students might still join it.
 export async function deleteLiveClass(classId: string) {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) redirect("/login")
+  const { supabase, user } = await requireAdminUser()
 
   const { data: row } = await supabase.from("live_classes").select("title, scheduled_start").eq("id", classId).single()
 
