@@ -21,6 +21,12 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      {
+        // Files in public/video are kept by browsers for a year, so a changed video must get a
+        // new file name (-v3, -v4 ...). The name of the current hero video carries its version.
+        source: "/video/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ]
   },
 }
