@@ -151,10 +151,10 @@ function InfoTip({ text }: { text: string }) {
   )
 }
 
-function FieldLabel({ children, tip }: { children: ReactNode; tip: string }) {
+function FieldLabel({ children, tip, htmlFor }: { children: ReactNode; tip: string; htmlFor?: string }) {
   return (
     <div className="flex items-center gap-1.5">
-      <Label>{children}</Label>
+      <Label htmlFor={htmlFor}>{children}</Label>
       <InfoTip text={tip} />
     </div>
   )
