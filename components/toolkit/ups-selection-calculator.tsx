@@ -559,20 +559,20 @@ export function UpsSelectionCalculator() {
         <Card>
           <CardContent className="flex flex-wrap items-end gap-4 pt-6">
             <div className="space-y-1.5 flex-1 min-w-[180px]">
-              <FieldLabel tip="Free-text identifier for the project or facility this calculation belongs to. Used only for labeling saved calculations and exported reports.">
+              <FieldLabel htmlFor="ups-project-name" tip="Free-text identifier for the project or facility this calculation belongs to. Used only for labeling saved calculations and exported reports.">
                 Project Name
               </FieldLabel>
-              <Input
+              <Input id="ups-project-name"
                 value={inputs.projectName}
                 onChange={(e) => update("projectName", e.target.value)}
                 placeholder="e.g. Riverside Data Center — Phase 2"
               />
             </div>
             <div className="space-y-1.5 flex-1 min-w-[180px]">
-              <FieldLabel tip="Identifies which load or distribution board this UPS is sized for (e.g. IT load, mechanical load, a specific PDU).">
+              <FieldLabel htmlFor="ups-load-name" tip="Identifies which load or distribution board this UPS is sized for (e.g. IT load, mechanical load, a specific PDU).">
                 Load Name
               </FieldLabel>
-              <Input
+              <Input id="ups-load-name"
                 value={inputs.loadName}
                 onChange={(e) => update("loadName", e.target.value)}
                 placeholder="e.g. Critical IT Load — White Space 1"
@@ -612,7 +612,7 @@ export function UpsSelectionCalculator() {
                 <FolderOpen className="h-4 w-4" /> Saved calculations:
               </div>
               <Select value={selectedSaveId} onValueChange={handleLoadSaved}>
-                <SelectTrigger className="w-full sm:w-72">
+                <SelectTrigger aria-label="Load a saved calculation" className="w-full sm:w-72">
                   <SelectValue placeholder="Load a saved calculation..." />
                 </SelectTrigger>
                 <SelectContent>
@@ -647,50 +647,50 @@ export function UpsSelectionCalculator() {
             <CardContent className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <FieldLabel tip="The IT/critical load the UPS system must protect, downstream of any local distribution.">
+                  <FieldLabel htmlFor="ups-critical-load-kw" tip="The IT/critical load the UPS system must protect, downstream of any local distribution.">
                     Critical Load (kW)
                   </FieldLabel>
-                  <Input
+                  <Input id="ups-critical-load-kw"
                     type="number"
                     value={inputs.criticalLoad}
                     onChange={(e) => update("criticalLoad", Number(e.target.value))}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <FieldLabel tip="Manufacturer's rated UPS efficiency at the expected loading point (double-conversion online UPS typically 93-97%). Internal loss = Load × (100/Efficiency − 1).">
+                  <FieldLabel htmlFor="ups-ups-efficiency" tip="Manufacturer's rated UPS efficiency at the expected loading point (double-conversion online UPS typically 93-97%). Internal loss = Load × (100/Efficiency − 1).">
                     UPS Efficiency (%)
                   </FieldLabel>
-                  <Input
+                  <Input id="ups-ups-efficiency"
                     type="number"
                     value={inputs.upsEfficiency}
                     onChange={(e) => update("upsEfficiency", Number(e.target.value))}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <FieldLabel tip="Losses in downstream busway, PDUs, cabling and static transfer switches between the UPS output and the load, expressed as a percentage of the critical load.">
+                  <FieldLabel htmlFor="ups-distribution-loss" tip="Losses in downstream busway, PDUs, cabling and static transfer switches between the UPS output and the load, expressed as a percentage of the critical load.">
                     Distribution Loss (%)
                   </FieldLabel>
-                  <Input
+                  <Input id="ups-distribution-loss"
                     type="number"
                     value={inputs.distributionLoss}
                     onChange={(e) => update("distributionLoss", Number(e.target.value))}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <FieldLabel tip="Continuous power drawn to charge/float the battery string, added as a fixed additional load on the UPS output.">
+                  <FieldLabel htmlFor="ups-battery-charging-power-kw" tip="Continuous power drawn to charge/float the battery string, added as a fixed additional load on the UPS output.">
                     Battery Charging Power (kW)
                   </FieldLabel>
-                  <Input
+                  <Input id="ups-battery-charging-power-kw"
                     type="number"
                     value={inputs.batteryCharging}
                     onChange={(e) => update("batteryCharging", Number(e.target.value))}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <FieldLabel tip="Output power factor the UPS is rated for (commonly 0.9 or unity for modern online UPS). Required kVA = Required kW ÷ Power Factor.">
+                  <FieldLabel htmlFor="ups-ups-output-power-factor" tip="Output power factor the UPS is rated for (commonly 0.9 or unity for modern online UPS). Required kVA = Required kW ÷ Power Factor.">
                     UPS Output Power Factor
                   </FieldLabel>
-                  <Input
+                  <Input id="ups-ups-output-power-factor"
                     type="number"
                     step="0.01"
                     value={inputs.outputPf}
@@ -698,20 +698,20 @@ export function UpsSelectionCalculator() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <FieldLabel tip="Percentage growth to reserve for future load additions before the UPS system needs to be expanded.">
+                  <FieldLabel htmlFor="ups-future-load-margin" tip="Percentage growth to reserve for future load additions before the UPS system needs to be expanded.">
                     Future Load Margin (%)
                   </FieldLabel>
-                  <Input
+                  <Input id="ups-future-load-margin"
                     type="number"
                     value={inputs.futureMargin}
                     onChange={(e) => update("futureMargin", Number(e.target.value))}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <FieldLabel tip="The working module count (N) used to share the required load — the redundancy philosophy adds spare modules/systems on top of this.">
+                  <FieldLabel htmlFor="ups-number-of-ups-units-n" tip="The working module count (N) used to share the required load — the redundancy philosophy adds spare modules/systems on top of this.">
                     Number of UPS Units (N)
                   </FieldLabel>
-                  <Input
+                  <Input id="ups-number-of-ups-units-n"
                     type="number"
                     min={1}
                     value={inputs.numUnits}
@@ -720,11 +720,11 @@ export function UpsSelectionCalculator() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <FieldLabel tip="The catalogue of standard UPS module ratings the tool rounds up to when selecting a UPS size.">
+                  <FieldLabel htmlFor="ups-standard-ups-rating-library" tip="The catalogue of standard UPS module ratings the tool rounds up to when selecting a UPS size.">
                     Standard UPS Rating Library
                   </FieldLabel>
                   <Select value={inputs.library} onValueChange={(v) => update("library", v)}>
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger id="ups-standard-ups-rating-library" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -737,11 +737,11 @@ export function UpsSelectionCalculator() {
                   </Select>
                 </div>
                 <div className="space-y-1.5 col-span-2">
-                  <FieldLabel tip="Defines how spare UPS capacity is provisioned — from no redundancy (Single) through fully independent, doubly-redundant systems (2(N+1)).">
+                  <FieldLabel htmlFor="ups-redundancy-philosophy" tip="Defines how spare UPS capacity is provisioned — from no redundancy (Single) through fully independent, doubly-redundant systems (2(N+1)).">
                     Redundancy Philosophy
                   </FieldLabel>
                   <Select value={inputs.redundancy} onValueChange={(v) => update("redundancy", v)}>
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger id="ups-redundancy-philosophy" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

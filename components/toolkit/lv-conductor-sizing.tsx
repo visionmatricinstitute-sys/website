@@ -325,12 +325,12 @@ export function LvConductorSizing() {
       <Card>
         <CardContent className="flex flex-wrap items-end gap-4 pt-6">
           <div className="space-y-1.5 flex-1 min-w-[180px]">
-            <FieldLabel tip="Free-text project identifier, used for labeling exported reports.">Project Name</FieldLabel>
-            <Input value={inputs.projectName} onChange={(e) => update("projectName", e.target.value)} placeholder="e.g. Warehouse Distribution Upgrade" />
+            <FieldLabel htmlFor="lv-project-name" tip="Free-text project identifier, used for labeling exported reports.">Project Name</FieldLabel>
+            <Input id="lv-project-name" value={inputs.projectName} onChange={(e) => update("projectName", e.target.value)} placeholder="e.g. Warehouse Distribution Upgrade" />
           </div>
           <div className="space-y-1.5 flex-1 min-w-[180px]">
-            <FieldLabel tip="The cable/circuit reference tag from the schedule.">Cable Tag</FieldLabel>
-            <Input value={inputs.cableTag} onChange={(e) => update("cableTag", e.target.value)} placeholder="e.g. LV-DB3-01" />
+            <FieldLabel htmlFor="lv-cable-tag" tip="The cable/circuit reference tag from the schedule.">Cable Tag</FieldLabel>
+            <Input id="lv-cable-tag" value={inputs.cableTag} onChange={(e) => update("cableTag", e.target.value)} placeholder="e.g. LV-DB3-01" />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" size="sm" onClick={handleExportPdf} className="gap-1.5 bg-transparent">
@@ -351,9 +351,9 @@ export function LvConductorSizing() {
           <CardContent className="space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <FieldLabel tip="230V is single-phase; 415V and 690V are three-phase.">System Voltage</FieldLabel>
+                <FieldLabel htmlFor="lv-system-voltage" tip="230V is single-phase; 415V and 690V are three-phase.">System Voltage</FieldLabel>
                 <Select value={String(inputs.systemVoltage)} onValueChange={(v) => update("systemVoltage", Number(v) as 230 | 415 | 690)}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="lv-system-voltage" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -364,25 +364,25 @@ export function LvConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Sum of the rated capacities of all connected equipment on this circuit.">Connected Load (kW)</FieldLabel>
-                <Input type="number" value={inputs.connectedLoadKw} onChange={(e) => update("connectedLoadKw", Number(e.target.value))} />
+                <FieldLabel htmlFor="lv-connected-load-kw" tip="Sum of the rated capacities of all connected equipment on this circuit.">Connected Load (kW)</FieldLabel>
+                <Input id="lv-connected-load-kw" type="number" value={inputs.connectedLoadKw} onChange={(e) => update("connectedLoadKw", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Ratio of expected simultaneous demand to connected load. Demand Load = Connected Load × Diversity Factor.">Diversity Factor</FieldLabel>
-                <Input type="number" step="0.05" value={inputs.diversityFactor} onChange={(e) => update("diversityFactor", Number(e.target.value))} />
+                <FieldLabel htmlFor="lv-diversity-factor" tip="Ratio of expected simultaneous demand to connected load. Demand Load = Connected Load × Diversity Factor.">Diversity Factor</FieldLabel>
+                <Input id="lv-diversity-factor" type="number" step="0.05" value={inputs.diversityFactor} onChange={(e) => update("diversityFactor", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Load power factor, used to convert kW to design current.">Power Factor</FieldLabel>
-                <Input type="number" step="0.01" value={inputs.powerFactor} onChange={(e) => update("powerFactor", Number(e.target.value))} />
+                <FieldLabel htmlFor="lv-power-factor" tip="Load power factor, used to convert kW to design current.">Power Factor</FieldLabel>
+                <Input id="lv-power-factor" type="number" step="0.01" value={inputs.powerFactor} onChange={(e) => update("powerFactor", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="One-way cable length from the distribution board to the load.">Cable Length (m)</FieldLabel>
-                <Input type="number" value={inputs.cableLength} onChange={(e) => update("cableLength", Number(e.target.value))} />
+                <FieldLabel htmlFor="lv-cable-length-m" tip="One-way cable length from the distribution board to the load.">Cable Length (m)</FieldLabel>
+                <Input id="lv-cable-length-m" type="number" value={inputs.cableLength} onChange={(e) => update("cableLength", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Selects the installation-method derating applied on top of the base ampacity table.">Installation Method</FieldLabel>
+                <FieldLabel htmlFor="lv-installation-method" tip="Selects the installation-method derating applied on top of the base ampacity table.">Installation Method</FieldLabel>
                 <Select value={inputs.installMethod} onValueChange={(v) => update("installMethod", v as Inputs["installMethod"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="lv-installation-method" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -395,9 +395,9 @@ export function LvConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Armoured cable adds mechanical/fault protection but does not change core ampacity in this tool.">Cable Type</FieldLabel>
+                <FieldLabel htmlFor="lv-cable-type" tip="Armoured cable adds mechanical/fault protection but does not change core ampacity in this tool.">Cable Type</FieldLabel>
                 <Select value={inputs.cableType} onValueChange={(v) => update("cableType", v as Inputs["cableType"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="lv-cable-type" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -407,9 +407,9 @@ export function LvConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Copper has higher conductivity and needs less cross-section; aluminium is lighter and cheaper per ampere.">Material</FieldLabel>
+                <FieldLabel htmlFor="lv-material" tip="Copper has higher conductivity and needs less cross-section; aluminium is lighter and cheaper per ampere.">Material</FieldLabel>
                 <Select value={inputs.material} onValueChange={(v) => update("material", v as Inputs["material"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="lv-material" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -419,9 +419,9 @@ export function LvConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="XLPE (90°C) supports higher ampacity than PVC (70°C) for the same size.">Insulation</FieldLabel>
+                <FieldLabel htmlFor="lv-insulation" tip="XLPE (90°C) supports higher ampacity than PVC (70°C) for the same size.">Insulation</FieldLabel>
                 <Select value={inputs.insulation} onValueChange={(v) => update("insulation", v as Inputs["insulation"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="lv-insulation" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -431,9 +431,9 @@ export function LvConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Single-core cables run one conductor per phase; multi-core combines all phases in one cable.">Core Configuration</FieldLabel>
+                <FieldLabel htmlFor="lv-core-configuration" tip="Single-core cables run one conductor per phase; multi-core combines all phases in one cable.">Core Configuration</FieldLabel>
                 <Select value={inputs.coreConfig} onValueChange={(v) => update("coreConfig", v as Inputs["coreConfig"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="lv-core-configuration" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -444,11 +444,11 @@ export function LvConductorSizing() {
               </div>
               {inputs.coreConfig === "single" && (
                 <div className="space-y-1.5">
-                  <FieldLabel tip="Trefoil (bundled) touching formation is the reference case; flat/spaced formation reduces mutual heating and gives a modest rating uplift.">
+                  <FieldLabel htmlFor="lv-formation" tip="Trefoil (bundled) touching formation is the reference case; flat/spaced formation reduces mutual heating and gives a modest rating uplift.">
                     Formation
                   </FieldLabel>
                   <Select value={inputs.formation} onValueChange={(v) => update("formation", v as Inputs["formation"])}>
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger id="lv-formation" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -459,23 +459,23 @@ export function LvConductorSizing() {
                 </div>
               )}
               <div className="space-y-1.5">
-                <FieldLabel tip="Air temperature at the installation location.">Ambient Temperature (°C)</FieldLabel>
-                <Input type="number" value={inputs.ambientTemp} onChange={(e) => update("ambientTemp", Number(e.target.value))} />
+                <FieldLabel htmlFor="lv-ambient-temperature-c" tip="Air temperature at the installation location.">Ambient Temperature (°C)</FieldLabel>
+                <Input id="lv-ambient-temperature-c" type="number" value={inputs.ambientTemp} onChange={(e) => update("ambientTemp", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Number of loaded circuits grouped together, sharing mutual heating.">Grouping (No. of Circuits)</FieldLabel>
-                <Input type="number" min={1} value={inputs.grouping} onChange={(e) => update("grouping", Number(e.target.value))} />
+                <FieldLabel htmlFor="lv-grouping-no-of-circuits" tip="Number of loaded circuits grouped together, sharing mutual heating.">Grouping (No. of Circuits)</FieldLabel>
+                <Input id="lv-grouping-no-of-circuits" type="number" min={1} value={inputs.grouping} onChange={(e) => update("grouping", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Maximum acceptable voltage drop, as a percentage of system voltage.">Voltage Drop Limit (%)</FieldLabel>
-                <Input type="number" value={inputs.voltageDropLimit} onChange={(e) => update("voltageDropLimit", Number(e.target.value))} />
+                <FieldLabel htmlFor="lv-voltage-drop-limit" tip="Maximum acceptable voltage drop, as a percentage of system voltage.">Voltage Drop Limit (%)</FieldLabel>
+                <Input id="lv-voltage-drop-limit" type="number" value={inputs.voltageDropLimit} onChange={(e) => update("voltageDropLimit", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Prospective fault level at the origin of this circuit, used for the adiabatic short-circuit check.">Fault Level (kA)</FieldLabel>
-                <Input type="number" value={inputs.faultLevel} onChange={(e) => update("faultLevel", Number(e.target.value))} />
+                <FieldLabel htmlFor="lv-fault-level-ka" tip="Prospective fault level at the origin of this circuit, used for the adiabatic short-circuit check.">Fault Level (kA)</FieldLabel>
+                <Input id="lv-fault-level-ka" type="number" value={inputs.faultLevel} onChange={(e) => update("faultLevel", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Type of protective device upstream of this cable. It pre-fills the clearing time below with an indicative value; a fast-acting breaker clears a fault far sooner than a relay-protected feeder, which is why the short-circuit size depends so strongly on it.">
+                <FieldLabel htmlFor="lv-protective-device" tip="Type of protective device upstream of this cable. It pre-fills the clearing time below with an indicative value; a fast-acting breaker clears a fault far sooner than a relay-protected feeder, which is why the short-circuit size depends so strongly on it.">
                   Protective Device
                 </FieldLabel>
                 <Select
@@ -489,7 +489,7 @@ export function LvConductorSizing() {
                     }))
                   }}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="lv-protective-device" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -502,8 +502,8 @@ export function LvConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Time for the protective device to clear the fault. Editing it switches the device to Custom. Under about 0.1 s the adiabatic check is only a conservative guide; use the device's let-through energy (I²t) for a final design.">Fault Duration (s)</FieldLabel>
-                <Input
+                <FieldLabel htmlFor="lv-fault-duration-s" tip="Time for the protective device to clear the fault. Editing it switches the device to Custom. Under about 0.1 s the adiabatic check is only a conservative guide; use the device's let-through energy (I²t) for a final design.">Fault Duration (s)</FieldLabel>
+                <Input id="lv-fault-duration-s"
                   type="number"
                   step="0.01"
                   value={inputs.faultDuration}
@@ -511,10 +511,10 @@ export function LvConductorSizing() {
                 />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Optional. The protective device's let-through energy at the fault level above, from the manufacturer's let-through curves (kA²s). A current-limiting breaker lets through far less than fault current squared times clearing time, so entering it gives a realistic short-circuit size. Leave 0 to use the conservative I² × t.">
+                <FieldLabel htmlFor="lv-breaker-let-through-i-t-ka-s-optional" tip="Optional. The protective device's let-through energy at the fault level above, from the manufacturer's let-through curves (kA²s). A current-limiting breaker lets through far less than fault current squared times clearing time, so entering it gives a realistic short-circuit size. Leave 0 to use the conservative I² × t.">
                   Breaker Let-Through I²t (kA²s, optional)
                 </FieldLabel>
-                <Input
+                <Input id="lv-breaker-let-through-i-t-ka-s-optional"
                   type="number"
                   min={0}
                   step="0.1"

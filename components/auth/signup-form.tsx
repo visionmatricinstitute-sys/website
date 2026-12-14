@@ -79,7 +79,7 @@ export function SignupForm() {
         <div className="mx-auto flex items-center justify-center w-12 h-12 rounded-full bg-accent/10">
           <GraduationCap className="h-6 w-6 text-accent" />
         </div>
-        <CardTitle className="text-2xl font-sans">Create Your Student Account</CardTitle>
+        <CardTitle role="heading" aria-level={1} className="text-2xl font-sans">Create Your Student Account</CardTitle>
         <p className="text-sm text-muted-foreground font-serif">Access your dashboard, courses, and progress.</p>
       </CardHeader>
       <CardContent>

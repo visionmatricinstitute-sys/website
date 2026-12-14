@@ -23,6 +23,16 @@ const nextConfig = {
       },
     ]
   },
+  async redirects() {
+    // Short, guessable addresses that used to show a 404. They go to the matching section of
+    // the home page. Temporary redirects, so a real page can replace any of them later.
+    return [
+      { source: "/programs", destination: "/#courses", permanent: false },
+      { source: "/pricing", destination: "/#faq", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
+      { source: "/faq", destination: "/#faq", permanent: false },
+    ]
+  },
 }
 
 export default nextConfig
