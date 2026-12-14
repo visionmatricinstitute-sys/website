@@ -1,0 +1,24 @@
+# Weekly dependency-update pull requests. Nothing merges by itself: every pull request gets a
+# Vercel preview build to check before the site owner merges it. Security updates (for known
+# vulnerabilities) are switched on separately, in the repository's Advanced Security settings.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Stay on Next 15 and React 19 until the site owner decides to take a major upgrade.
+      - dependency-name: "next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]

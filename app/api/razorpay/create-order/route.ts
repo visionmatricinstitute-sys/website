@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { readJsonBody } from "@/lib/request-json"
 
 // There are no coupons. The launch offer (LAUNCH60) ended on 2026-09-26 and its
 // hardcoded branch was removed; the amount is always the course's price_amount.
@@ -22,8 +23,11 @@ export async function POST(request: Request) {
   } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: "Not signed in" }, { status: 401 })
 
-  const { courseId } = await request.json()
-  if (!courseId) return NextResponse.json({ error: "courseId is required" }, { status: 400 })
+  const fields: Record<string, unknown> = (await readJsonBody(request)) ?? {}
+  const { courseId } = fields
+  if (typeof courseId !== "string" || !courseId) {
+    return NextResponse.json({ error: "courseId is required" }, { status: 400 })
+  }
 
   const { data: course } = await supabase
     .from("courses")

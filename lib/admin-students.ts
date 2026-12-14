@@ -16,6 +16,21 @@ export async function requireAdmin() {
   return supabase
 }
 
+// Like requireAdmin, but also lets instructors through. For the course-authoring actions that
+// admins and instructors both use (chapters, resources): server actions can be called without
+// going through the admin layout, so each one checks for itself. Row-level security still
+// decides which rows an instructor may touch; this makes sure the caller is signed-in staff.
+export async function requireStaff() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) redirect("/login")
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single()
+  if (profile?.role !== "admin" && profile?.role !== "instructor") redirect("/dashboard")
+  return supabase
+}
+
 // Combines profiles (name/role/joined date) with auth.users (email) — profiles has no
 // email column, and auth.users isn't reachable through the regular client, so this needs
 // the service-role client, which bypasses row-level security. It therefore checks the caller

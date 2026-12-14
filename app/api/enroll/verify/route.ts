@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import crypto from "crypto"
 import { createServiceClient } from "@/lib/supabase/service"
 import { sendAccountSetupEmailIfNeeded } from "@/lib/account-setup-email"
+import { readJsonBody } from "@/lib/request-json"
 
 // Guest-checkout counterpart to /api/razorpay/verify — same signature check,
 // but no session is expected (the payments row created by /api/enroll/create-order
@@ -9,8 +10,13 @@ import { sendAccountSetupEmailIfNeeded } from "@/lib/account-setup-email"
 // trusting the caller). Same "not the sole source of truth" note applies: the
 // /api/razorpay/webhook route independently confirms the same payment.
 export async function POST(request: Request) {
-  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await request.json()
-  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+  const fields: Record<string, unknown> = (await readJsonBody(request)) ?? {}
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = fields
+  if (
+    typeof razorpay_order_id !== "string" || !razorpay_order_id ||
+    typeof razorpay_payment_id !== "string" || !razorpay_payment_id ||
+    typeof razorpay_signature !== "string" || !razorpay_signature
+  ) {
     return NextResponse.json({ error: "Missing payment details" }, { status: 400 })
   }
 

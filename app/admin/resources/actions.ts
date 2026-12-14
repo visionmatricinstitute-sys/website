@@ -1,7 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/lib/supabase/server"
+import { requireStaff } from "@/lib/admin-students"
 
 function parseWebUrl(rawUrl: string): string {
   // Only plain web links: blocks javascript:, data: and other schemes that would run
@@ -19,7 +19,7 @@ function parseWebUrl(rawUrl: string): string {
 }
 
 export async function uploadResource(formData: FormData) {
-  const supabase = await createClient()
+  const supabase = await requireStaff()
 
   const target = String(formData.get("target") || "")
   const [courseId, moduleId] = target.split("::")
@@ -51,7 +51,7 @@ export async function uploadResource(formData: FormData) {
 }
 
 export async function addResourceLink(formData: FormData) {
-  const supabase = await createClient()
+  const supabase = await requireStaff()
 
   const target = String(formData.get("target") || "")
   const [courseId, moduleId] = target.split("::")
@@ -79,7 +79,7 @@ export async function addResourceLink(formData: FormData) {
 }
 
 export async function updateResource(resourceId: string, formData: FormData) {
-  const supabase = await createClient()
+  const supabase = await requireStaff()
   const title = String(formData.get("title") || "").trim()
   if (!title) throw new Error("Title is required.")
 
@@ -103,7 +103,7 @@ export async function updateResource(resourceId: string, formData: FormData) {
 }
 
 export async function deleteResource(resourceId: string) {
-  const supabase = await createClient()
+  const supabase = await requireStaff()
 
   const { data: resource } = await supabase.from("resources").select("file_path").eq("id", resourceId).single()
 
