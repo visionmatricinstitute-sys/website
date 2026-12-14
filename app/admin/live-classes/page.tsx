@@ -21,7 +21,7 @@ export default async function AdminLiveClassesPage() {
 
   const { data: classes } = await supabase
     .from("live_classes")
-    .select("id, title, description, scheduled_start, duration_minutes, join_url, start_url, courses(title)")
+    .select("id, title, description, scheduled_start, duration_minutes, join_url, courses(title)")
     .order("scheduled_start", { ascending: false })
 
   return (
@@ -104,7 +104,7 @@ export default async function AdminLiveClassesPage() {
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0">
                   <Button asChild variant="outline" size="sm" className="gap-1.5 bg-transparent">
-                    <a href={c.start_url} target="_blank" rel="noopener noreferrer">
+                    <a href={`/admin/live-classes/${c.id}/host`} target="_blank" rel="noopener noreferrer">
                       Host Link <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </Button>

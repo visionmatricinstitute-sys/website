@@ -40,7 +40,7 @@ export async function createZoomMeeting(opts: {
   agenda?: string
   startTimeIso: string
   durationMinutes: number
-}): Promise<{ meetingId: string; joinUrl: string; startUrl: string }> {
+}): Promise<{ meetingId: string; joinUrl: string }> {
   const token = await getZoomAccessToken()
 
   const res = await fetch("https://api.zoom.us/v2/users/me/meetings", {
@@ -70,6 +70,34 @@ export async function createZoomMeeting(opts: {
     throw new Error(`Zoom meeting creation failed (${res.status}): ${await res.text()}`)
   }
 
+  // Zoom's reply also carries a host (start) link. It is deliberately not returned: whoever holds
+  // it can start the meeting as host, and Zoom stops honouring it about two hours after issuing
+  // it, so it must not be saved. getZoomStartUrl() fetches a fresh one when it is needed.
   const data = await res.json()
-  return { meetingId: String(data.id), joinUrl: data.join_url, startUrl: data.start_url }
+  return { meetingId: String(data.id), joinUrl: data.join_url }
+}
+
+/**
+ * Asks Zoom for a fresh host (start) link for an existing meeting. Each link Zoom hands out is
+ * valid for about two hours, so call this when the host is about to start the class and send the
+ * browser straight to the result. Never store or display the link.
+ * Needs the Server-to-Server OAuth app to have a meeting "read" scope as well as "write".
+ */
+export async function getZoomStartUrl(meetingId: string): Promise<string> {
+  const token = await getZoomAccessToken()
+
+  const res = await fetch(`https://api.zoom.us/v2/meetings/${encodeURIComponent(meetingId)}`, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: "no-store",
+  })
+
+  if (!res.ok) {
+    throw new Error(`Zoom meeting lookup failed (${res.status}): ${await res.text()}`)
+  }
+
+  const data = await res.json()
+  if (typeof data.start_url !== "string" || !data.start_url) {
+    throw new Error("Zoom did not return a host link for this meeting.")
+  }
+  return data.start_url
 }
