@@ -42,7 +42,7 @@ export function HeroSection() {
             poster={HERO_POSTER}
             aria-hidden="true"
           >
-            <source src="/video/data-center-hero.mp4" type="video/mp4" />
+            <source src="/video/data-center-hero-v2.mp4" type="video/mp4" />
           </video>
         ) : (
           <Image
