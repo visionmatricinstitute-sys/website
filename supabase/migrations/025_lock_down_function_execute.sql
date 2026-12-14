@@ -3,7 +3,7 @@
 -- Removes execute rights that nobody needs:
 --  * The two quiz functions already refuse anyone who is not enrolled (they check auth.uid()),
 --    so they are only meant for signed-in students. Anonymous callers lose the right to call them.
---  * block_profile_role_change() (migration 022) only ever runs as a trigger, so no one needs to
+--  * block_profile_role_change() (migration 023) only ever runs as a trigger, so no one needs to
 --    call it directly.
 revoke all on function public.get_quiz_for_student(uuid) from public, anon;
 revoke all on function public.submit_quiz_attempt(uuid, jsonb) from public, anon;
