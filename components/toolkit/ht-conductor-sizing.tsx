@@ -339,12 +339,12 @@ export function HtConductorSizing() {
       <Card>
         <CardContent className="flex flex-wrap items-end gap-4 pt-6">
           <div className="space-y-1.5 flex-1 min-w-[180px]">
-            <FieldLabel tip="Free-text project identifier, used for labeling exported reports.">Project Name</FieldLabel>
-            <Input value={inputs.projectName} onChange={(e) => update("projectName", e.target.value)} placeholder="e.g. Substation Feeder Upgrade" />
+            <FieldLabel htmlFor="ht-project-name" tip="Free-text project identifier, used for labeling exported reports.">Project Name</FieldLabel>
+            <Input id="ht-project-name" value={inputs.projectName} onChange={(e) => update("projectName", e.target.value)} placeholder="e.g. Substation Feeder Upgrade" />
           </div>
           <div className="space-y-1.5 flex-1 min-w-[180px]">
-            <FieldLabel tip="The cable/circuit reference tag from the single-line diagram or cable schedule.">Cable Tag</FieldLabel>
-            <Input value={inputs.cableTag} onChange={(e) => update("cableTag", e.target.value)} placeholder="e.g. HT-FDR-01" />
+            <FieldLabel htmlFor="ht-cable-tag" tip="The cable/circuit reference tag from the single-line diagram or cable schedule.">Cable Tag</FieldLabel>
+            <Input id="ht-cable-tag" value={inputs.cableTag} onChange={(e) => update("cableTag", e.target.value)} placeholder="e.g. HT-FDR-01" />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" size="sm" onClick={handleExportPdf} className="gap-1.5 bg-transparent">
@@ -365,9 +365,9 @@ export function HtConductorSizing() {
           <CardContent className="space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <FieldLabel tip="Nominal system voltage for the HT circuit.">System Voltage</FieldLabel>
+                <FieldLabel htmlFor="ht-system-voltage" tip="Nominal system voltage for the HT circuit.">System Voltage</FieldLabel>
                 <Select value={String(inputs.systemVoltageKv)} onValueChange={(v) => update("systemVoltageKv", Number(v))}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="ht-system-voltage" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -380,25 +380,25 @@ export function HtConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Total three-phase active power to be delivered through this circuit.">Load (kW)</FieldLabel>
-                <Input type="number" value={inputs.loadKw} onChange={(e) => update("loadKw", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-load-kw" tip="Total three-phase active power to be delivered through this circuit.">Load (kW)</FieldLabel>
+                <Input id="ht-load-kw" type="number" value={inputs.loadKw} onChange={(e) => update("loadKw", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Load power factor, used to convert kW to design current.">Power Factor</FieldLabel>
-                <Input type="number" step="0.01" value={inputs.powerFactor} onChange={(e) => update("powerFactor", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-power-factor" tip="Load power factor, used to convert kW to design current.">Power Factor</FieldLabel>
+                <Input id="ht-power-factor" type="number" step="0.01" value={inputs.powerFactor} onChange={(e) => update("powerFactor", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Downstream transformer/load efficiency, used to derive the source-side design current.">Efficiency (%)</FieldLabel>
-                <Input type="number" value={inputs.efficiency} onChange={(e) => update("efficiency", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-efficiency" tip="Downstream transformer/load efficiency, used to derive the source-side design current.">Efficiency (%)</FieldLabel>
+                <Input id="ht-efficiency" type="number" value={inputs.efficiency} onChange={(e) => update("efficiency", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Number of cable circuits run in parallel per phase to share the load current.">Number of Parallel Runs</FieldLabel>
-                <Input type="number" min={1} value={inputs.parallelRuns} onChange={(e) => update("parallelRuns", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-number-of-parallel-runs" tip="Number of cable circuits run in parallel per phase to share the load current.">Number of Parallel Runs</FieldLabel>
+                <Input id="ht-number-of-parallel-runs" type="number" min={1} value={inputs.parallelRuns} onChange={(e) => update("parallelRuns", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Selects which base ampacity table and correction factors apply.">Installation Method</FieldLabel>
+                <FieldLabel htmlFor="ht-installation-method" tip="Selects which base ampacity table and correction factors apply.">Installation Method</FieldLabel>
                 <Select value={inputs.installMethod} onValueChange={(v) => update("installMethod", v as Inputs["installMethod"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="ht-installation-method" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -410,21 +410,21 @@ export function HtConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Air temperature at the installation, used for tray/air-installed circuits.">Ambient Temperature (°C)</FieldLabel>
-                <Input type="number" value={inputs.ambientTemp} onChange={(e) => update("ambientTemp", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-ambient-temperature-c" tip="Air temperature at the installation, used for tray/air-installed circuits.">Ambient Temperature (°C)</FieldLabel>
+                <Input id="ht-ambient-temperature-c" type="number" value={inputs.ambientTemp} onChange={(e) => update("ambientTemp", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Native ground temperature at cable depth, used for buried circuits.">Ground Temperature (°C)</FieldLabel>
-                <Input type="number" value={inputs.groundTemp} onChange={(e) => update("groundTemp", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-ground-temperature-c" tip="Native ground temperature at cable depth, used for buried circuits.">Ground Temperature (°C)</FieldLabel>
+                <Input id="ht-ground-temperature-c" type="number" value={inputs.groundTemp} onChange={(e) => update("groundTemp", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Thermal resistivity of the native soil — higher values trap more heat and reduce ampacity.">Soil Thermal Resistivity (K.m/W)</FieldLabel>
-                <Input type="number" step="0.1" value={inputs.soilResistivity} onChange={(e) => update("soilResistivity", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-soil-thermal-resistivity-k-m-w" tip="Thermal resistivity of the native soil — higher values trap more heat and reduce ampacity.">Soil Thermal Resistivity (K.m/W)</FieldLabel>
+                <Input id="ht-soil-thermal-resistivity-k-m-w" type="number" step="0.1" value={inputs.soilResistivity} onChange={(e) => update("soilResistivity", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Copper has higher conductivity and needs less cross-section; aluminium is lighter and cheaper per ampere.">Conductor Material</FieldLabel>
+                <FieldLabel htmlFor="ht-conductor-material" tip="Copper has higher conductivity and needs less cross-section; aluminium is lighter and cheaper per ampere.">Conductor Material</FieldLabel>
                 <Select value={inputs.conductorMaterial} onValueChange={(v) => update("conductorMaterial", v as Inputs["conductorMaterial"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="ht-conductor-material" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -434,9 +434,9 @@ export function HtConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="XLPE (90°C rated) is standard for modern MV cables; PVC is limited to lower ratings and used mainly on legacy 3.3kV systems.">Insulation Type</FieldLabel>
+                <FieldLabel htmlFor="ht-insulation-type" tip="XLPE (90°C rated) is standard for modern MV cables; PVC is limited to lower ratings and used mainly on legacy 3.3kV systems.">Insulation Type</FieldLabel>
                 <Select value={inputs.insulationType} onValueChange={(v) => update("insulationType", v as Inputs["insulationType"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="ht-insulation-type" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -446,9 +446,9 @@ export function HtConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Mechanical/fault-current protection of the cable armour. Does not affect core ampacity in this tool — verify armour fault withstand separately.">Armour Type</FieldLabel>
+                <FieldLabel htmlFor="ht-armour-type" tip="Mechanical/fault-current protection of the cable armour. Does not affect core ampacity in this tool — verify armour fault withstand separately.">Armour Type</FieldLabel>
                 <Select value={inputs.armourType} onValueChange={(v) => update("armourType", v as Inputs["armourType"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="ht-armour-type" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -459,9 +459,9 @@ export function HtConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="3-core cables see slightly more mutual heating between cores than an equivalent single-core-per-phase arrangement.">Core Configuration</FieldLabel>
+                <FieldLabel htmlFor="ht-core-configuration" tip="3-core cables see slightly more mutual heating between cores than an equivalent single-core-per-phase arrangement.">Core Configuration</FieldLabel>
                 <Select value={inputs.coreConfig} onValueChange={(v) => update("coreConfig", v as Inputs["coreConfig"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="ht-core-configuration" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -471,9 +471,9 @@ export function HtConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="System frequency — used to scale the indicative cable reactance.">Frequency (Hz)</FieldLabel>
+                <FieldLabel htmlFor="ht-frequency-hz" tip="System frequency — used to scale the indicative cable reactance.">Frequency (Hz)</FieldLabel>
                 <Select value={String(inputs.frequency)} onValueChange={(v) => update("frequency", Number(v))}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="ht-frequency-hz" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -483,33 +483,33 @@ export function HtConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Prospective three-phase fault level at the cable's origin, used for the adiabatic short-circuit check.">Fault Level (kA)</FieldLabel>
-                <Input type="number" value={inputs.faultLevel} onChange={(e) => update("faultLevel", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-fault-level-ka" tip="Prospective three-phase fault level at the cable's origin, used for the adiabatic short-circuit check.">Fault Level (kA)</FieldLabel>
+                <Input id="ht-fault-level-ka" type="number" value={inputs.faultLevel} onChange={(e) => update("faultLevel", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Time for the upstream protective device to clear the fault.">Fault Duration (s)</FieldLabel>
-                <Input type="number" step="0.1" value={inputs.faultDuration} onChange={(e) => update("faultDuration", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-fault-duration-s" tip="Time for the upstream protective device to clear the fault.">Fault Duration (s)</FieldLabel>
+                <Input id="ht-fault-duration-s" type="number" step="0.1" value={inputs.faultDuration} onChange={(e) => update("faultDuration", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Maximum acceptable voltage drop from source to load, as a percentage of system voltage.">Voltage Drop Limit (%)</FieldLabel>
-                <Input type="number" value={inputs.voltageDropLimit} onChange={(e) => update("voltageDropLimit", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-voltage-drop-limit" tip="Maximum acceptable voltage drop from source to load, as a percentage of system voltage.">Voltage Drop Limit (%)</FieldLabel>
+                <Input id="ht-voltage-drop-limit" type="number" value={inputs.voltageDropLimit} onChange={(e) => update("voltageDropLimit", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="One-way cable route length from source to load.">Route Length (m)</FieldLabel>
-                <Input type="number" value={inputs.routeLength} onChange={(e) => update("routeLength", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-route-length-m" tip="One-way cable route length from source to load.">Route Length (m)</FieldLabel>
+                <Input id="ht-route-length-m" type="number" value={inputs.routeLength} onChange={(e) => update("routeLength", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Number of loaded circuits installed together in the same trench/duct bank/tray, sharing mutual heating.">Grouping (No. of Circuits)</FieldLabel>
-                <Input type="number" min={1} value={inputs.groupingCount} onChange={(e) => update("groupingCount", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-grouping-no-of-circuits" tip="Number of loaded circuits installed together in the same trench/duct bank/tray, sharing mutual heating.">Grouping (No. of Circuits)</FieldLabel>
+                <Input id="ht-grouping-no-of-circuits" type="number" min={1} value={inputs.groupingCount} onChange={(e) => update("groupingCount", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Burial depth to the top of the cable — deeper burial slightly reduces ampacity due to increased thermal path length.">Depth of Burial (mm)</FieldLabel>
-                <Input type="number" value={inputs.depthOfBurial} onChange={(e) => update("depthOfBurial", Number(e.target.value))} />
+                <FieldLabel htmlFor="ht-depth-of-burial-mm" tip="Burial depth to the top of the cable — deeper burial slightly reduces ampacity due to increased thermal path length.">Depth of Burial (mm)</FieldLabel>
+                <Input id="ht-depth-of-burial-mm" type="number" value={inputs.depthOfBurial} onChange={(e) => update("depthOfBurial", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Engineered low-thermal-resistivity backfill around the cable improves heat dissipation and increases ampacity.">Thermal Backfill</FieldLabel>
+                <FieldLabel htmlFor="ht-thermal-backfill" tip="Engineered low-thermal-resistivity backfill around the cable improves heat dissipation and increases ampacity.">Thermal Backfill</FieldLabel>
                 <Select value={inputs.thermalBackfill ? "yes" : "no"} onValueChange={(v) => update("thermalBackfill", v === "yes")}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="ht-thermal-backfill" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

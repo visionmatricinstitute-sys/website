@@ -267,12 +267,12 @@ export function BusductSizing() {
       <Card>
         <CardContent className="flex flex-wrap items-end gap-4 pt-6">
           <div className="space-y-1.5 flex-1 min-w-[180px]">
-            <FieldLabel tip="Free-text project identifier, used for labeling exported reports.">Project Name</FieldLabel>
-            <Input value={inputs.projectName} onChange={(e) => update("projectName", e.target.value)} placeholder="e.g. Main LT Panel Riser" />
+            <FieldLabel htmlFor="busduct-project-name" tip="Free-text project identifier, used for labeling exported reports.">Project Name</FieldLabel>
+            <Input id="busduct-project-name" value={inputs.projectName} onChange={(e) => update("projectName", e.target.value)} placeholder="e.g. Main LT Panel Riser" />
           </div>
           <div className="space-y-1.5 flex-1 min-w-[180px]">
-            <FieldLabel tip="The busduct/feeder reference tag from the single-line diagram.">Tag</FieldLabel>
-            <Input value={inputs.tag} onChange={(e) => update("tag", e.target.value)} placeholder="e.g. BD-RM-01" />
+            <FieldLabel htmlFor="busduct-tag" tip="The busduct/feeder reference tag from the single-line diagram.">Tag</FieldLabel>
+            <Input id="busduct-tag" value={inputs.tag} onChange={(e) => update("tag", e.target.value)} placeholder="e.g. BD-RM-01" />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" size="sm" onClick={handleExportPdf} className="gap-1.5 bg-transparent">
@@ -293,9 +293,9 @@ export function BusductSizing() {
           <CardContent className="space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <FieldLabel tip="Copper busbar has a higher design current density than aluminium for the same rating.">Material</FieldLabel>
+                <FieldLabel htmlFor="busduct-material" tip="Copper busbar has a higher design current density than aluminium for the same rating.">Material</FieldLabel>
                 <Select value={inputs.material} onValueChange={(v) => update("material", v as Inputs["material"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="busduct-material" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -305,9 +305,9 @@ export function BusductSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Construction type — informational, does not change this tool's sizing calculation.">Busduct Form</FieldLabel>
+                <FieldLabel htmlFor="busduct-busduct-form" tip="Construction type — informational, does not change this tool's sizing calculation.">Busduct Form</FieldLabel>
                 <Select value={inputs.busductForm} onValueChange={(v) => update("busductForm", v as Inputs["busductForm"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="busduct-busduct-form" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -319,33 +319,33 @@ export function BusductSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Total three-phase active power to be carried.">Load (kW)</FieldLabel>
-                <Input type="number" value={inputs.loadKw} onChange={(e) => update("loadKw", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-load-kw" tip="Total three-phase active power to be carried.">Load (kW)</FieldLabel>
+                <Input id="busduct-load-kw" type="number" value={inputs.loadKw} onChange={(e) => update("loadKw", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="System line voltage.">Voltage (V)</FieldLabel>
-                <Input type="number" value={inputs.voltage} onChange={(e) => update("voltage", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-voltage-v" tip="System line voltage.">Voltage (V)</FieldLabel>
+                <Input id="busduct-voltage-v" type="number" value={inputs.voltage} onChange={(e) => update("voltage", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Load power factor, used to convert kW to design current.">Power Factor</FieldLabel>
-                <Input type="number" step="0.01" value={inputs.powerFactor} onChange={(e) => update("powerFactor", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-power-factor" tip="Load power factor, used to convert kW to design current.">Power Factor</FieldLabel>
+                <Input id="busduct-power-factor" type="number" step="0.01" value={inputs.powerFactor} onChange={(e) => update("powerFactor", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Prospective three-phase fault level at the busduct origin.">Short Circuit Level (kA)</FieldLabel>
-                <Input type="number" value={inputs.scLevel} onChange={(e) => update("scLevel", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-short-circuit-level-ka" tip="Prospective three-phase fault level at the busduct origin.">Short Circuit Level (kA)</FieldLabel>
+                <Input id="busduct-short-circuit-level-ka" type="number" value={inputs.scLevel} onChange={(e) => update("scLevel", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Time for the upstream protective device to clear the fault.">Short Circuit Duration (s)</FieldLabel>
-                <Input type="number" step="0.1" value={inputs.scDuration} onChange={(e) => update("scDuration", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-short-circuit-duration-s" tip="Time for the upstream protective device to clear the fault.">Short Circuit Duration (s)</FieldLabel>
+                <Input id="busduct-short-circuit-duration-s" type="number" step="0.1" value={inputs.scDuration} onChange={(e) => update("scDuration", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Busduct ratings are typically referenced to a 40°C ambient — higher ambient reduces the effective rating.">Ambient Temperature (°C)</FieldLabel>
-                <Input type="number" value={inputs.ambientTemp} onChange={(e) => update("ambientTemp", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-ambient-temperature-c" tip="Busduct ratings are typically referenced to a 40°C ambient — higher ambient reduces the effective rating.">Ambient Temperature (°C)</FieldLabel>
+                <Input id="busduct-ambient-temperature-c" type="number" value={inputs.ambientTemp} onChange={(e) => update("ambientTemp", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Enclosure ingress protection rating — informational, confirm environmental suitability with the manufacturer.">IP Rating</FieldLabel>
+                <FieldLabel htmlFor="busduct-ip-rating" tip="Enclosure ingress protection rating — informational, confirm environmental suitability with the manufacturer.">IP Rating</FieldLabel>
                 <Select value={inputs.ipRating} onValueChange={(v) => update("ipRating", v)}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="busduct-ip-rating" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -357,9 +357,9 @@ export function BusductSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Outdoor installation carries a modest derate for solar loading/dust in this tool.">Indoor / Outdoor</FieldLabel>
+                <FieldLabel htmlFor="busduct-indoor-outdoor" tip="Outdoor installation carries a modest derate for solar loading/dust in this tool.">Indoor / Outdoor</FieldLabel>
                 <Select value={inputs.indoorOutdoor} onValueChange={(v) => update("indoorOutdoor", v as Inputs["indoorOutdoor"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="busduct-indoor-outdoor" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -369,20 +369,20 @@ export function BusductSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Total busway route length.">Busway Length (m)</FieldLabel>
-                <Input type="number" value={inputs.busductLength} onChange={(e) => update("busductLength", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-busway-length-m" tip="Total busway route length.">Busway Length (m)</FieldLabel>
+                <Input id="busduct-busway-length-m" type="number" value={inputs.busductLength} onChange={(e) => update("busductLength", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Maximum acceptable voltage drop, as a percentage of system voltage.">Voltage Drop Limit (%)</FieldLabel>
-                <Input type="number" value={inputs.voltageDropLimit} onChange={(e) => update("voltageDropLimit", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-voltage-drop-limit" tip="Maximum acceptable voltage drop, as a percentage of system voltage.">Voltage Drop Limit (%)</FieldLabel>
+                <Input id="busduct-voltage-drop-limit" type="number" value={inputs.voltageDropLimit} onChange={(e) => update("voltageDropLimit", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Estimated total harmonic current loading — high harmonic content (dominated by triplens) increases neutral current and busbar losses.">Harmonic Loading (%)</FieldLabel>
-                <Input type="number" value={inputs.harmonicLoading} onChange={(e) => update("harmonicLoading", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-harmonic-loading" tip="Estimated total harmonic current loading — high harmonic content (dominated by triplens) increases neutral current and busbar losses.">Harmonic Loading (%)</FieldLabel>
+                <Input id="busduct-harmonic-loading" type="number" value={inputs.harmonicLoading} onChange={(e) => update("harmonicLoading", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Extra capacity reserved for future load growth before the busduct needs replacement.">Future Spare Capacity (%)</FieldLabel>
-                <Input type="number" value={inputs.futureSpareCapacity} onChange={(e) => update("futureSpareCapacity", Number(e.target.value))} />
+                <FieldLabel htmlFor="busduct-future-spare-capacity" tip="Extra capacity reserved for future load growth before the busduct needs replacement.">Future Spare Capacity (%)</FieldLabel>
+                <Input id="busduct-future-spare-capacity" type="number" value={inputs.futureSpareCapacity} onChange={(e) => update("futureSpareCapacity", Number(e.target.value))} />
               </div>
             </div>
           </CardContent>

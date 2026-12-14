@@ -59,7 +59,7 @@ export function LoginForm() {
         <div className="mx-auto flex items-center justify-center w-12 h-12 rounded-full bg-accent/10">
           <GraduationCap className="h-6 w-6 text-accent" />
         </div>
-        <CardTitle className="text-2xl font-sans">Student Login</CardTitle>
+        <CardTitle role="heading" aria-level={1} className="text-2xl font-sans">Student Login</CardTitle>
         <p className="text-sm text-muted-foreground font-serif">Sign in to continue your program.</p>
       </CardHeader>
       <CardContent>

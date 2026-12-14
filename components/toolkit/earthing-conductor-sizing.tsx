@@ -288,12 +288,12 @@ export function EarthingConductorSizing() {
       <Card>
         <CardContent className="flex flex-wrap items-end gap-4 pt-6">
           <div className="space-y-1.5 flex-1 min-w-[180px]">
-            <FieldLabel tip="Free-text project identifier, used for labeling exported reports.">Project Name</FieldLabel>
-            <Input value={inputs.projectName} onChange={(e) => update("projectName", e.target.value)} placeholder="e.g. Substation Earth Grid" />
+            <FieldLabel htmlFor="earthing-project-name" tip="Free-text project identifier, used for labeling exported reports.">Project Name</FieldLabel>
+            <Input id="earthing-project-name" value={inputs.projectName} onChange={(e) => update("projectName", e.target.value)} placeholder="e.g. Substation Earth Grid" />
           </div>
           <div className="space-y-1.5 flex-1 min-w-[180px]">
-            <FieldLabel tip="The earthing conductor/circuit reference tag.">Tag</FieldLabel>
-            <Input value={inputs.tag} onChange={(e) => update("tag", e.target.value)} placeholder="e.g. EARTH-MAIN-01" />
+            <FieldLabel htmlFor="earthing-tag" tip="The earthing conductor/circuit reference tag.">Tag</FieldLabel>
+            <Input id="earthing-tag" value={inputs.tag} onChange={(e) => update("tag", e.target.value)} placeholder="e.g. EARTH-MAIN-01" />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" size="sm" onClick={handleExportPdf} className="gap-1.5 bg-transparent">
@@ -314,17 +314,17 @@ export function EarthingConductorSizing() {
           <CardContent className="space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <FieldLabel tip="Prospective single-line-to-ground fault current at this earthing conductor.">Earth Fault Current (kA)</FieldLabel>
-                <Input type="number" value={inputs.earthFaultCurrentKa} onChange={(e) => update("earthFaultCurrentKa", Number(e.target.value))} />
+                <FieldLabel htmlFor="earthing-earth-fault-current-ka" tip="Prospective single-line-to-ground fault current at this earthing conductor.">Earth Fault Current (kA)</FieldLabel>
+                <Input id="earthing-earth-fault-current-ka" type="number" value={inputs.earthFaultCurrentKa} onChange={(e) => update("earthFaultCurrentKa", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Total assumed fault duration, for reference/cross-check against the protective device clearing time.">Fault Duration (s)</FieldLabel>
-                <Input type="number" step="0.1" value={inputs.faultDurationS} onChange={(e) => update("faultDurationS", Number(e.target.value))} />
+                <FieldLabel htmlFor="earthing-fault-duration-s" tip="Total assumed fault duration, for reference/cross-check against the protective device clearing time.">Fault Duration (s)</FieldLabel>
+                <Input id="earthing-fault-duration-s" type="number" step="0.1" value={inputs.faultDurationS} onChange={(e) => update("faultDurationS", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Copper offers the best conductivity; aluminium is lighter; GI/steel is common for buried strips due to corrosion resistance and cost.">Conductor Material</FieldLabel>
+                <FieldLabel htmlFor="earthing-conductor-material" tip="Copper offers the best conductivity; aluminium is lighter; GI/steel is common for buried strips due to corrosion resistance and cost.">Conductor Material</FieldLabel>
                 <Select value={inputs.material} onValueChange={(v) => update("material", v as EarthMaterial)}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="earthing-conductor-material" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -335,9 +335,9 @@ export function EarthingConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Insulation determines the safe short-circuit final temperature and updates the Initial/Final Temperature defaults below.">Conductor Type</FieldLabel>
+                <FieldLabel htmlFor="earthing-conductor-type" tip="Insulation determines the safe short-circuit final temperature and updates the Initial/Final Temperature defaults below.">Conductor Type</FieldLabel>
                 <Select value={inputs.insulation} onValueChange={(v) => update("insulation", v as InsulationType)}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="earthing-conductor-type" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -350,9 +350,9 @@ export function EarthingConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Physical form of the earthing conductor — determines which standard size table is used.">Earthing Conductor Shape</FieldLabel>
+                <FieldLabel htmlFor="earthing-earthing-conductor-shape" tip="Physical form of the earthing conductor — determines which standard size table is used.">Earthing Conductor Shape</FieldLabel>
                 <Select value={inputs.shape} onValueChange={(v) => update("shape", v as ConductorShape)}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="earthing-earthing-conductor-shape" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -364,9 +364,9 @@ export function EarthingConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Installation context — informational, relevant to corrosion allowance and touch-voltage exposure.">Installation</FieldLabel>
+                <FieldLabel htmlFor="earthing-installation" tip="Installation context — informational, relevant to corrosion allowance and touch-voltage exposure.">Installation</FieldLabel>
                 <Select value={inputs.installation} onValueChange={(v) => update("installation", v as Inputs["installation"])}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="earthing-installation" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -379,25 +379,25 @@ export function EarthingConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Auto-populated from the conductor type (ambient for bare, normal operating temperature for insulated types) — editable.">Initial Temperature (°C)</FieldLabel>
-                <Input type="number" value={inputs.initialTemp} onChange={(e) => update("initialTemp", Number(e.target.value))} />
+                <FieldLabel htmlFor="earthing-initial-temperature-c" tip="Auto-populated from the conductor type (ambient for bare, normal operating temperature for insulated types) — editable.">Initial Temperature (°C)</FieldLabel>
+                <Input id="earthing-initial-temperature-c" type="number" value={inputs.initialTemp} onChange={(e) => update("initialTemp", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Auto-populated short-circuit temperature limit for the selected material/insulation (e.g. Bare Cu 250°C, PVC 160°C, XLPE 250°C, GI 395°C) — editable.">Final Temperature (°C)</FieldLabel>
-                <Input type="number" value={inputs.finalTemp} onChange={(e) => update("finalTemp", Number(e.target.value))} />
+                <FieldLabel htmlFor="earthing-final-temperature-c" tip="Auto-populated short-circuit temperature limit for the selected material/insulation (e.g. Bare Cu 250°C, PVC 160°C, XLPE 250°C, GI 395°C) — editable.">Final Temperature (°C)</FieldLabel>
+                <Input id="earthing-final-temperature-c" type="number" value={inputs.finalTemp} onChange={(e) => update("finalTemp", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Time for the protective device to clear the earth fault — used as 't' in the adiabatic equation.">Protective Device Clearing Time (s)</FieldLabel>
-                <Input type="number" step="0.1" value={inputs.protectiveClearingTimeS} onChange={(e) => update("protectiveClearingTimeS", Number(e.target.value))} />
+                <FieldLabel htmlFor="earthing-protective-device-clearing-time-s" tip="Time for the protective device to clear the earth fault — used as 't' in the adiabatic equation.">Protective Device Clearing Time (s)</FieldLabel>
+                <Input id="earthing-protective-device-clearing-time-s" type="number" step="0.1" value={inputs.protectiveClearingTimeS} onChange={(e) => update("protectiveClearingTimeS", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Physical route length of this earthing conductor, used for resistance/impedance.">Route Length (m)</FieldLabel>
-                <Input type="number" value={inputs.routeLength} onChange={(e) => update("routeLength", Number(e.target.value))} />
+                <FieldLabel htmlFor="earthing-route-length-m" tip="Physical route length of this earthing conductor, used for resistance/impedance.">Route Length (m)</FieldLabel>
+                <Input id="earthing-route-length-m" type="number" value={inputs.routeLength} onChange={(e) => update("routeLength", Number(e.target.value))} />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="System frequency, used for the indicative reactance/impedance calculation.">Frequency (Hz)</FieldLabel>
+                <FieldLabel htmlFor="earthing-frequency-hz" tip="System frequency, used for the indicative reactance/impedance calculation.">Frequency (Hz)</FieldLabel>
                 <Select value={String(inputs.frequency)} onValueChange={(v) => update("frequency", Number(v))}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger id="earthing-frequency-hz" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -407,8 +407,8 @@ export function EarthingConductorSizing() {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Optional. Provide together with Earth Electrode Resistance for an advisory earth-potential-rise / touch-voltage check.">Soil Resistivity (Ω·m) — optional</FieldLabel>
-                <Input
+                <FieldLabel htmlFor="earthing-soil-resistivity-m-optional" tip="Optional. Provide together with Earth Electrode Resistance for an advisory earth-potential-rise / touch-voltage check.">Soil Resistivity (Ω·m) — optional</FieldLabel>
+                <Input id="earthing-soil-resistivity-m-optional"
                   type="number"
                   value={inputs.soilResistivity}
                   onChange={(e) => update("soilResistivity", e.target.value === "" ? "" : Number(e.target.value))}
@@ -416,8 +416,8 @@ export function EarthingConductorSizing() {
                 />
               </div>
               <div className="space-y-1.5">
-                <FieldLabel tip="Optional. Resistance of the earth electrode/grid to true earth — needed to estimate Earth Potential Rise.">Earth Electrode Resistance (Ω) — optional</FieldLabel>
-                <Input
+                <FieldLabel htmlFor="earthing-earth-electrode-resistance-optional" tip="Optional. Resistance of the earth electrode/grid to true earth — needed to estimate Earth Potential Rise.">Earth Electrode Resistance (Ω) — optional</FieldLabel>
+                <Input id="earthing-earth-electrode-resistance-optional"
                   type="number"
                   value={inputs.electrodeResistance}
                   onChange={(e) => update("electrodeResistance", e.target.value === "" ? "" : Number(e.target.value))}

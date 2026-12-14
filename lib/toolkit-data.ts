@@ -184,13 +184,13 @@ export const EXTERNAL_LINKS: ExternalLink[] = [
     id: "autocad-docs",
     title: "AutoCAD Documentation",
     description: "Official Autodesk help center for AutoCAD commands, workflows and updates.",
-    url: "https://help.autodesk.com/view/ACD/ENU/",
+    url: "https://help.autodesk.com/view/ACD/2027/ENU/",
   },
   {
     id: "revit-docs",
     title: "Revit Documentation",
     description: "Official Autodesk help center for Revit and BIM workflows.",
-    url: "https://help.autodesk.com/view/RVT/ENU/",
+    url: "https://help.autodesk.com/view/RVT/2027/ENU/",
   },
   {
     id: "engineering-toolbox",
