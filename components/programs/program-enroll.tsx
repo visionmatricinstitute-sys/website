@@ -163,7 +163,7 @@ export function ProgramEnroll() {
             <p className="text-lg text-white/70 font-serif mb-2 max-w-xl mx-auto">
               The data centers of 2035 are being designed today. The engineers who design them start here.
             </p>
-            <p className="text-white/60 font-serif mb-8">Your seat in the next cohort is one message away.</p>
+            <p className="text-white/60 font-serif mb-8">Ask us for the next start date — it is one message away.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <MagneticButton>
                 <Button

@@ -203,5 +203,5 @@ export const LEARNING_OUTCOMES: string[] = [
 export const ENROLL_STEPS = [
   { number: "01", title: "Reach out", description: "Send us your CV or profile via WhatsApp or email. We respond within one business day." },
   { number: "02", title: "Discovery call", description: "A 30-minute call to check the course is the right fit for your goals." },
-  { number: "03", title: "Enrol & begin", description: "Complete enrolment, receive onboarding kit, and begin the program in the next cohort." },
+  { number: "03", title: "Enrol & begin", description: "Complete enrolment, receive onboarding kit, and begin the program on the start date we confirm with you." },
 ]
