@@ -76,6 +76,17 @@ export function ToolkitCalculatorsSection() {
           })}
         </div>
 
+        <p className="mt-10 text-center text-muted-foreground font-body">
+          Estimating a whole data hall? The{" "}
+          <Link
+            href="/resources/data-center-load-calculator"
+            className="text-foreground font-semibold underline underline-offset-4 hover:no-underline"
+          >
+            free Data Center Load Calculator (Excel)
+          </Link>{" "}
+          covers connected load, demand load and rough UPS, generator and battery sizing.
+        </p>
+
         <div className="mt-10 max-w-3xl mx-auto text-center text-sm text-muted-foreground font-serif bg-muted/40 rounded-lg p-4">
           Values shown are indicative, simplified reference figures for preliminary/learning purposes and are
           aligned in principle with the IEC 60364, IEC 60076, IEC 62040, ISO 8528, IEC 60909, IEEE 80, IEEE 141,

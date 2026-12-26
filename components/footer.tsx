@@ -79,9 +79,9 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="/#about" className="text-navy-foreground/80 hover:text-navy-foreground transition-colors">
+                <Link href="/about" className="text-navy-foreground/80 hover:text-navy-foreground transition-colors">
                   About
-                </a>
+                </Link>
               </li>
               <li>
                 <a
