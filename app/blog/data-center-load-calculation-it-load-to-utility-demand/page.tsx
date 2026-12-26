@@ -154,6 +154,11 @@ export default function Post() {
               <Link href="/blog/mv-lv-power-distribution-architecture-explained">MV/LV distribution architecture</Link> and{" "}
               <Link href="/blog/generator-sizing-data-center-worked-example">generator sizing worked example</Link>.
             </p>
+            <p>
+              Free tool: the{" "}
+              <Link href="/resources/data-center-load-calculator">Data Center Load Calculator (Excel)</Link>, a
+              planning-stage worksheet for connected load, demand load and rough UPS, generator and battery sizing.
+            </p>
           </div>
         </ArticleShell>
         <section className="py-12 bg-background border-t border-border">
