@@ -6,6 +6,7 @@ import { IntroVideoSection } from "@/components/intro-video-section"
 import { CoursesSection } from "@/components/courses-section"
 import { AdmissionSection } from "@/components/admission-section"
 import { FaqSection } from "@/components/faq-section"
+import { StartHereSection } from "@/components/start-here-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -28,6 +29,7 @@ export default function HomePage() {
         <CoursesSection />
         <AdmissionSection />
         <FaqSection />
+        <StartHereSection />
         <ContactSection />
       </main>
       <Footer />

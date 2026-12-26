@@ -5,6 +5,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { DemoCta } from "@/components/demo-cta"
+import { StartHereSection } from "@/components/start-here-section"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { FadeIn } from "@/components/motion/fade-in"
@@ -103,6 +104,8 @@ export default function BlogIndexPage() {
             ))}
           </div>
         </section>
+
+        <StartHereSection />
 
         <section className="py-16 bg-muted/30">
           <div className="container mx-auto px-4 max-w-3xl space-y-10">

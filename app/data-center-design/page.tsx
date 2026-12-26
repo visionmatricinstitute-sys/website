@@ -5,6 +5,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 import { DemoCta } from "@/components/demo-cta"
+import { StartHereSection } from "@/components/start-here-section"
 import { ArticleShell } from "@/components/blog/article-shell"
 import { breadcrumbJsonLd } from "@/lib/breadcrumb-schema"
 
@@ -214,6 +215,7 @@ export default function DataCenterDesignPage() {
             </ul>
           </div>
         </ArticleShell>
+        <StartHereSection />
       </main>
       <Footer />
       <WhatsAppButton />

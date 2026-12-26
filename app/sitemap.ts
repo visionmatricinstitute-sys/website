@@ -15,7 +15,9 @@ function isoDurationToSeconds(duration: string): number {
 
 // lastModified rule: the date the page's content last really changed, never the build day.
 //  - A page that states dateModified in its own JSON-LD (every blog post, the design guide and two
-//    resource pages): use the same value here.
+//    resource pages): use the same value here. Exception: when only the links on a page change (the
+//    "Start here" block on the design guide), move the date here but leave dateModified alone, because
+//    the article text did not change; crawlers should still revisit the page to find the new links.
 //  - Other pages: the date of the latest commit to the page's files. That can be later than the last
 //    content change (for example a metadata or performance sweep), but never earlier.
 // When you change a page's content, update its date here.
@@ -43,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteUrl,
-      lastModified: new Date("2026-12-15"),
+      lastModified: new Date("2026-12-26"),
       changeFrequency: "weekly",
       priority: 1,
       images: [`${siteUrl}/hero-data-center.jpg`, `${siteUrl}/logo.png`],
@@ -142,7 +144,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/data-center-design`,
-      lastModified: new Date("2026-10-06"),
+      lastModified: new Date("2026-12-26"),
       changeFrequency: "monthly",
       priority: 0.9,
       images: [`${siteUrl}/hero-data-center.jpg`],
@@ -188,7 +190,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/blog`,
-      lastModified: new Date("2026-11-28"),
+      lastModified: new Date("2026-12-26"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
