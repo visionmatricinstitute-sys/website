@@ -7,6 +7,13 @@ export interface ToolkitTool {
 
 export const TOOLKIT_TOOLS: ToolkitTool[] = [
   {
+    slug: "data-center-concept-design",
+    shortLabel: "DC Concept Design",
+    title: "Data Center Electrical Concept Design Calculator",
+    description:
+      "From rack count and load to UPS modules, battery energy, transformers, generators, LV main breaker and fault level, with the basis of every figure shown.",
+  },
+  {
     slug: "conductor-sizing-calculator",
     shortLabel: "Conductor Sizing",
     title: "HV & LV Cable Sizing Calculator (Busduct and Earth Conductor)",
